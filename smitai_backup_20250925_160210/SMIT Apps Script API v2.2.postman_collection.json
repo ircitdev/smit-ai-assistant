@@ -1,0 +1,464 @@
+{
+	"info": {
+		"_postman_id": "ae34c67e-f893-45d2-b988-04b7eb8f551a",
+		"name": "SMIT Apps Script API v2.2",
+		"description": "Коллекция запросов к Google Apps Script Web App (одна книга с листами: addresses, tariffs, slots, leads, outages, call_log, support_requests, promised_payments, addon_orders, unmatched_cases). Включает мягкий поиск адресов и парсинг зоны по «сырому» адресу.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39800235",
+		"_collection_link": "https://www.postman.com/satellite-administrator-40700213/workspace/uspeshnyy/collection/39800235-ae34c67e-f893-45d2-b988-04b7eb8f551a?action=share&source=collection_link&creator=39800235"
+	},
+	"item": [
+		{
+			"name": "ping (GET)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('ok=true', ()=> pm.response.json().ok===true);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}?action=ping",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "action",
+							"value": "ping"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "check_address (POST, soft search)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const j = pm.response.json();",
+							"pm.test('ok=true', ()=> j.ok===true);",
+							"pm.test('found boolean', ()=> typeof j.found === 'boolean');",
+							"if (j.found) {",
+							"  pm.test('has address_full', ()=> !!j.address_full);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"address\": \"Светлоярский район, Червлёное, ул. Абрикосовая\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}?path=check_address",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "path",
+							"value": "check_address"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "check_outage (POST, zone=сырой адрес)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const j = pm.response.json();",
+							"pm.test('ok=true', ()=> j.ok===true);",
+							"pm.test('found is boolean', ()=> typeof j.found === 'boolean');",
+							"if (j.found) {",
+							"  ['scope','status','eta','note'].forEach(k=> pm.test('has '+k, ()=> k in j));",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"zone\": \"поселок Соляной\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}?path=check_outage",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "path",
+							"value": "check_outage"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_tariffs (GET, active only)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}?action=get_tariffs",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "action",
+							"value": "get_tariffs"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_slots (GET, area)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}?action=get_slots&area=Kirovo-2&days_ahead=5",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "action",
+							"value": "get_slots"
+						},
+						{
+							"key": "area",
+							"value": "Kirovo-2"
+						},
+						{
+							"key": "days_ahead",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "book_slot (POST, capacity lock + idempotent)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"call_id\": \"mg-2025-09-08-0001\",\n  \"area\": \"Kirovo-2\",\n  \"date\": \"2025-09-10\",\n  \"timeslot_start\": \"15:00\",\n  \"timeslot_end\": \"17:00\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}?path=book_slot",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "path",
+							"value": "book_slot"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "append_lead (POST)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"timestamp_utc\": \"2025-09-08T08:10:00Z\",\n  \"call_id\": \"mg-2025-09-08-0001\",\n  \"phone\": \"+79001234567\",\n  \"address_full\": \"Волгоград, пос. Кирово, ул. Весенняя, д. 15\",\n  \"zone\": \"Kirovo-2\",\n  \"tariff\": \"Smit 70\",\n  \"price_rub\": 650,\n  \"addons\": \"router,stb\",\n  \"slot_date\": \"2025-09-10\",\n  \"slot_time\": \"15:00\",\n  \"engineer\": \"Иванов\",\n  \"amo_contact_id\": \"555555\",\n  \"amo_lead_id\": \"777777\",\n  \"source\": \"inbound_call\",\n  \"notes\": \"promo=TRUE\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}?path=append_lead",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "path",
+							"value": "append_lead"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "append_call_log (POST)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"timestamp_utc\": \"2025-09-08T08:12:00Z\",\n  \"call_id\": \"mg-2025-09-08-0001\",\n  \"phone\": \"+79001234567\",\n  \"intent\": \"sales\",\n  \"scenario\": \"SALES\",\n  \"voice_pack\": \"male_bright\",\n  \"actions\": \"{\\\"address_check\\\":\\\"FOUND\\\",\\\"slot\\\":\\\"2025-09-10 15:00-17:00\\\"}\",\n  \"result\": \"lead_created\",\n  \"notes\": \"\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}?path=append_call_log",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "path",
+							"value": "append_call_log"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create_support_request (POST)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"timestamp_utc\": \"2025-09-08T09:00:00Z\",\n  \"account_id\": \"ACC-001122\",\n  \"full_name\": \"Иванов Иван Иванович\",\n  \"phone\": \"+79005551122\",\n  \"address_full\": \"Волгоград, пр-кт Ленина, д. 10\",\n  \"problem\": \"Интернет не работает\",\n  \"diagnostics\": \"Индикаторы горят, перезапуск не помог, по кабелю нет\",\n  \"priority\": \"HIGH\",\n  \"status\": \"Новая\",\n  \"call_id\": \"mg-2025-09-08-0100\",\n  \"usedesk_ticket_id\": \"UD-12345\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}?path=create_support_request",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "path",
+							"value": "create_support_request"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "append_promised_payment (POST)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"timestamp_utc\": \"2025-09-08T09:10:00Z\",\n  \"account_id\": \"ACC-009988\",\n  \"full_name\": \"Петров Петр Петрович\",\n  \"phone\": \"+79007778899\",\n  \"debt_amount\": 320,\n  \"promise_amount\": 320,\n  \"promise_until\": \"2025-09-10\",\n  \"status\": \"requested\",\n  \"call_id\": \"mg-2025-09-08-0200\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}?path=append_promised_payment",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "path",
+							"value": "append_promised_payment"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "append_addons (POST)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"timestamp_utc\": \"2025-09-08T08:20:00Z\",\n  \"call_id\": \"mg-2025-09-08-0001\",\n  \"phone\": \"+79001234567\",\n  \"address_full\": \"Волгоград, пос. Кирово, ул. Весенняя, д. 15\",\n  \"addons\": \"router,stb\",\n  \"comment\": \"ТВ-приставка HD\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}?path=append_addons",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "path",
+							"value": "append_addons"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "append_unmatched (POST)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"timestamp_utc\": \"2025-09-08T21:30:00Z\",\n  \"call_id\": \"mg-2025-09-08-0999\",\n  \"phone\": \"+79000000000\",\n  \"short_topic\": \"Непонятный запрос\",\n  \"details\": \"Клиент просил перезвонить завтра\",\n  \"after_hours\": true,\n  \"action\": \"callback\",\n  \"usedesk_ticket_id\": \"UD-99999\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}?path=append_unmatched",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "path",
+							"value": "append_unmatched"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch_billing_by_phone (POST)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.eql(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response has the required fields\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('object');\r",
+							"    pm.expect(responseData.client).to.exist.and.to.be.an('object');\r",
+							"    pm.expect(responseData.client).to.have.all.keys('fullname', 'contract_number', 'address', 'tariff', 'ballance');\r",
+							"});\r",
+							"\r",
+							"pm.test(\"The balance must be a numeric value\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('object');\r",
+							"    pm.expect(responseData.client).to.be.an('object');\r",
+							"    pm.expect(responseData.client.ballance).to.exist.and.to.satisfy(value => typeof value === 'number' || value === '');\r",
+							"});\r",
+							"\r",
+							"pm.test(\"The fullname must be a non-empty string\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('object');\r",
+							"    pm.expect(responseData.client).to.exist;\r",
+							"    pm.expect(responseData.client.fullname).to.exist.and.to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://bill.smit34.ru/static/cassa_pay/phone.php?phone=+79023109464",
+					"protocol": "http",
+					"host": [
+						"bill",
+						"smit34",
+						"ru"
+					],
+					"path": [
+						"static",
+						"cassa_pay",
+						"phone.php"
+					],
+					"query": [
+						{
+							"key": "phone",
+							"value": "+79023109464"
+						}
+					]
+				},
+				"description": "## Endpoint Description\n\nThis endpoint allows you to initiate a payment process by sending a phone number via an HTTP POST request. The phone number is included as a query parameter in the URL.\n\n### Request\n\n- **Method**: POST\n    \n- **URL**: `http://bill.smit34.ru/static/cassa_pay/phone.php?phone={phone}`\n    \n\n#### Query Parameters\n\n- `phone` (string): The phone number of the client. This is a required parameter and should be formatted correctly to ensure proper processing.\n    \n\n### Response\n\nUpon a successful request, the server responds with a JSON object containing client information. The expected response structure is as follows:\n\n- **Status**: 200 OK\n    \n- **Content-Type**: application/json\n    \n- { \"client\": { \"fullname\": \"\", \"contract_number\": \"\", \"address\": \"\", \"tariff\": \"\", \"ballance\": \"\" }}\n    \n\n#### Response Fields\n\n- `client`: An object containing information about the client.\n    \n    - `fullname` (string): The full name of the client (currently empty).\n        \n    - `contract_number` (string): The client's contract number (currently empty).\n        \n    - `address` (string): The client's address (currently empty).\n        \n    - `tariff` (string): The client's tariff plan (currently empty).\n        \n    - `ballance` (string): The client's balance (currently empty).\n        \n\n### Notes\n\n- Ensure that the phone number is valid and correctly formatted to avoid errors in processing.\n    \n- The response fields may be populated based on the client's information in the system."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://script.google.com/macros/s/AKfycbyfkIf9MfkWmBtRLS5vwdX5RCeoY31fjCMjJKact2Sd5OJtAuP5ADGXLMoNociRpebklQ/exec"
+		}
+	]
+}

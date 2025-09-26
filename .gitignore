@@ -1,0 +1,75 @@
+# Environment variables
+.env
+.env.local
+.env.production
+.env.staging
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Runtime files
+runtime/
+*.pid
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+backup_*/
+*.bak
+*.backup
+smitai_clean_backup_*.tar.gz
+project_clean.zip
+backup_*.zip
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# API keys and secrets (extra protection)
+*_key*
+*_secret*
+*_token*
+*_password*
+
+# Test outputs
+test_*.json
+test_*.xml

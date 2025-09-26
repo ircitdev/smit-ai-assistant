@@ -1,0 +1,29 @@
+{
+  "metadata": [
+    {
+      "id": "0w7UaOuM7w",
+      "version": "0.4.0"
+    }
+  ],
+  "agents": [
+    {
+      "id": "ze2Aeg5WF1",
+      "version": "0.4.0",
+      "creation_utc": "2025-09-22T11:09:02.132831+00:00",
+      "name": "Default Agent",
+      "description": null,
+      "max_engine_iterations": 3,
+      "composition_mode": "fluid"
+    },
+    {
+      "id": "BrcbULBlqy",
+      "version": "0.4.0",
+      "creation_utc": "2025-09-22T11:47:03.004288+00:00",
+      "name": "SMITAI",
+      "description": "Ассистент интернет-провайдера СМИТ для обработки звонков клиентов",
+      "max_engine_iterations": 3,
+      "composition_mode": "fluid"
+    }
+  ],
+  "agent_tags": []
+}

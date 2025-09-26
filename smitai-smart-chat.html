@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMITAI Assistant - Smart Chat с реальными инструментами</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(135deg, #96c93f 0%, #64852b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            width: 450px;
+            height: 700px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #658a27 0%, #64852b 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .agent-name {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .agent-status {
+            font-size: 0.9em;
+            opacity: 0.95;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .connection-status {
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 0.85em;
+            font-weight: 500;
+            background: #fef3c7;
+            color: #d97706;
+            border-bottom: 1px solid #fbbf24;
+        }
+
+        .connection-status.connected {
+            background: #d1fae5;
+            color: #065f46;
+            border-bottom-color: #34d399;
+        }
+
+        .connection-status.error {
+            background: #fee2e2;
+            color: #dc2626;
+            border-bottom-color: #f87171;
+        }
+
+        .messages-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #fafafa;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .message.agent {
+            justify-content: flex-start;
+        }
+
+        .message.customer {
+            justify-content: flex-end;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .message.agent .message-avatar {
+            background: linear-gradient(135deg, #96c93f, #64852b);
+            color: white;
+        }
+
+        .message.customer .message-avatar {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .message-content {
+            max-width: 75%;
+        }
+
+        .message-bubble {
+            padding: 14px 18px;
+            border-radius: 20px;
+            word-wrap: break-word;
+            line-height: 1.4;
+        }
+
+        .message.agent .message-bubble {
+            background: white;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .message.customer .message-bubble {
+            background: linear-gradient(135deg, #96c93f, #64852b);
+            color: white;
+            box-shadow: 0 2px 8px rgba(150, 201, 63, 0.3);
+        }
+
+        .message-time {
+            font-size: 0.75em;
+            opacity: 0.6;
+            margin-top: 6px;
+            text-align: left;
+        }
+
+        .message.customer .message-time {
+            text-align: right;
+        }
+
+        .input-area {
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 25px;
+            outline: none;
+            transition: all 0.2s;
+            resize: none;
+            min-height: 24px;
+            max-height: 100px;
+            line-height: 1.4;
+        }
+
+        .message-input:focus {
+            border-color: #96c93f;
+            box-shadow: 0 0 0 3px rgba(150, 201, 63, 0.1);
+        }
+
+        .send-button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #96c93f, #64852b);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            min-width: 80px;
+        }
+
+        .send-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(150, 201, 63, 0.3);
+        }
+
+        .send-button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .typing-indicator .message-avatar {
+            background: linear-gradient(135deg, #96c93f, #64852b);
+            color: white;
+        }
+
+        .typing-content {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 14px 18px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #9ca3af;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        .features-badge {
+            position: absolute;
+            top: -15px;
+            right: 10px;
+            background: rgba(255,255,255,0.0);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 0px;
+            font-size: 0.7em;
+            font-weight: 500;
+        }
+
+        /* Стили для форматированного текста */
+        .message-bubble strong {
+            font-weight: 600;
+        }
+
+        .message-bubble em {
+            font-style: italic;
+        }
+
+        .message-bubble ul, .message-bubble ol {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+
+        .message-bubble p {
+            margin: 6px 0;
+        }
+
+        .message-bubble p:first-child {
+            margin-top: 0;
+        }
+
+        .message-bubble p:last-child {
+            margin-bottom: 0;
+        }
+
+        .features-badge img {
+    height: 50px;
+}
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="connection-status" id="connectionStatus">
+            🔄 Подключение к Smart Mock серверу...
+        </div>
+
+        <div class="chat-header">
+            <div class="features-badge">
+<img alt="SMIT" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK8AAACACAYAAAB9aDmWAAAACXBIWXMAAAsTAAALEwEAmpwYAAAE7mlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgOS4xLWMwMDIgNzkuYTFjZDEyZiwgMjAyNC8xMS8xMS0xOTowODo0NiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0RXZ0PSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VFdmVudCMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDI2LjIgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyNS0wOS0yNVQxNToxOTozNiswMzowMCIgeG1wOk1vZGlmeURhdGU9IjIwMjUtMDktMjVUMTY6MDg6MjQrMDM6MDAiIHhtcDpNZXRhZGF0YURhdGU9IjIwMjUtMDktMjVUMTY6MDg6MjQrMDM6MDAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOmE1YzA4OWJiLTVlM2MtYWQ0ZS04NGZiLTE0M2RkYWE5OWZmYyIgeG1wTU06RG9jdW1lbnRJRD0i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">
+</div>
+
+            <div class="agent-name">🤖 СМИТ AI</div>
+            <div class="agent-status">
+                <span class="status-indicator"></span>
+                Умный помощник с реальными инструментами
+            </div>
+        </div>
+
+        <div class="messages-area" id="messagesArea">
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="message-avatar">🤖</div>
+                <div class="typing-content">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-container">
+                <textarea
+                    class="message-input"
+                    id="messageInput"
+                    placeholder="Напишите ваш вопрос..."
+                    rows="1"
+                    disabled
+                ></textarea>
+                <button class="send-button" id="sendButton" disabled>
+                    Отправить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Конфигурация - используем Smart Mock сервер
+        const CONFIG = {
+            parlantServer: 'http://127.0.0.1:8801',  // Smart Mock сервер с реальными инструментами
+            agentId: 'smitai-agent',
+            customerId: 'smart-customer-' + Date.now()
+        };
+
+        // Состояние
+        let currentSessionId = null;
+        let isConnected = false;
+        let isTyping = false;
+
+        // DOM элементы
+        const messagesArea = document.getElementById('messagesArea');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const connectionStatus = document.getElementById('connectionStatus');
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-resize textarea
+            messageInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            sendButton.addEventListener('click', sendMessage);
+
+            // Подключение к серверу
+            connectToServer();
+        });
+
+        // Подключение к Smart Mock Parlant серверу
+        async function connectToServer() {
+            try {
+                updateConnectionStatus('connecting', '🔄 Подключение к Smart Mock серверу...');
+
+                // Проверяем здоровье сервера
+                const healthResponse = await fetch(`${CONFIG.parlantServer}/health`);
+                if (!healthResponse.ok) {
+                    throw new Error(`Smart Mock сервер недоступен (${healthResponse.status})`);
+                }
+
+                const healthData = await healthResponse.json();
+                console.log('🚀 Smart Mock сервер:', healthData);
+
+                // Создаем сессию
+                const sessionResponse = await fetch(`${CONFIG.parlantServer}/sessions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        agentId: CONFIG.agentId,
+                        customerId: CONFIG.customerId,
+                        title: `Smart Chat ${new Date().toLocaleString('ru')}`,
+                        allowGreeting: true
+                    })
+                });
+
+                if (!sessionResponse.ok) {
+                    throw new Error(`Не удалось создать сессию (${sessionResponse.status})`);
+                }
+
+                const session = await sessionResponse.json();
+                currentSessionId = session.id;
+
+                updateConnectionStatus('connected', '✅ Smart Mock (billing + FreeScout + GAS API + amoCRM)');
+                enableChat();
+
+                // Загружаем приветственное сообщение
+                setTimeout(loadInitialMessages, 1000);
+
+                console.log('✅ Smart Mock подключение успешно, сессия:', currentSessionId);
+
+            } catch (error) {
+                console.error('❌ Ошибка подключения к Smart Mock:', error);
+                updateConnectionStatus('error', `❌ ${error.message}`);
+            }
+        }
+
+        // Загрузка начальных сообщений
+        async function loadInitialMessages() {
+            try {
+                const eventsResponse = await fetch(`${CONFIG.parlantServer}/sessions/${currentSessionId}/events`);
+                if (eventsResponse.ok) {
+                    const events = await eventsResponse.json();
+                    const aiMessages = events.filter(e => e.source === 'ai_agent' && e.kind === 'message');
+
+                    aiMessages.forEach(event => {
+                        addMessage('agent', event.message, new Date(event.timestamp));
+                    });
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки начальных сообщений:', error);
+            }
+        }
+
+        // Обновление статуса подключения
+        function updateConnectionStatus(type, message) {
+            connectionStatus.className = `connection-status ${type}`;
+            connectionStatus.textContent = message;
+        }
+
+        // Включение чата
+        function enableChat() {
+            isConnected = true;
+            messageInput.disabled = false;
+            sendButton.disabled = false;
+            messageInput.focus();
+        }
+
+        // Отправка сообщения
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message || !isConnected || isTyping) return;
+
+            try {
+                // Добавляем сообщение пользователя
+                addMessage('customer', message);
+                messageInput.value = '';
+                messageInput.style.height = 'auto';
+
+                showTyping();
+
+                // Отправляем в Smart Mock Parlant
+                const response = await fetch(`${CONFIG.parlantServer}/sessions/${currentSessionId}/events`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        kind: 'message',
+                        source: 'customer',
+                        message: message
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Ошибка отправки сообщения (${response.status})`);
+                }
+
+                // Получаем обновленные события (включая ответ ИИ)
+                setTimeout(async () => {
+                    try {
+                        const eventsResponse = await fetch(`${CONFIG.parlantServer}/sessions/${currentSessionId}/events`);
+                        if (eventsResponse.ok) {
+                            const events = await eventsResponse.json();
+                            const lastAiEvent = events.reverse().find(e =>
+                                e.source === 'ai_agent' &&
+                                e.kind === 'message' &&
+                                new Date(e.timestamp) > new Date(Date.now() - 10000) // За последние 10 секунд
+                            );
+
+                            if (lastAiEvent && lastAiEvent.message) {
+                                hideTyping();
+                                addMessage('agent', lastAiEvent.message, new Date(lastAiEvent.timestamp));
+                            } else {
+                                hideTyping();
+                                addMessage('agent', 'Извините, не удалось получить ответ. Попробуйте ещё раз.');
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Ошибка получения ответа:', error);
+                        hideTyping();
+                        addMessage('agent', 'Произошла ошибка при обработке ответа.');
+                    }
+                }, 2000);
+
+            } catch (error) {
+                console.error('Ошибка отправки:', error);
+                hideTyping();
+                addMessage('agent', `Ошибка отправки: ${error.message}`);
+            }
+        }
+
+        // Добавление сообщения в чат
+        function addMessage(sender, content, timestamp = new Date()) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            const time = formatTime(timestamp);
+            const avatar = sender === 'agent' ? '🤖' : '👤';
+
+            const formattedContent = formatMessage(content);
+
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-content">
+                    <div class="message-bubble">${formattedContent}</div>
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+
+            messagesArea.insertBefore(messageDiv, typingIndicator);
+            scrollToBottom();
+        }
+
+        // Форматирование сообщения
+        function formatMessage(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')  // **жирный**
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')               // *курсив*
+                .replace(/\n\n/g, '</p><p>')                        // Абзацы
+                .replace(/\n/g, '<br>')                             // Переносы строк
+                .replace(/^/, '<p>')                                // Начало
+                .replace(/$/, '</p>');                              // Конец
+        }
+
+        // Показать индикатор печати
+        function showTyping() {
+            isTyping = true;
+            typingIndicator.style.display = 'flex';
+            scrollToBottom();
+        }
+
+        // Скрыть индикатор печати
+        function hideTyping() {
+            isTyping = false;
+            typingIndicator.style.display = 'none';
+        }
+
+        // Прокрутка вниз
+        function scrollToBottom() {
+            setTimeout(() => {
+                messagesArea.scrollTop = messagesArea.scrollHeight;
+            }, 100);
+        }
+
+        // Форматирование времени
+        function formatTime(date) {
+            return date.toLocaleTimeString('ru', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Тестовые функции
+        window.testBilling = function() {
+            messageInput.value = '+79371944417';
+            sendMessage();
+        };
+
+        window.testNewClient = function() {
+            setTimeout(() => {
+                messageInput.value = '+79123456789';  // Номер не в биллинге
+                sendMessage();
+            }, 1000);
+        };
+
+        window.testQuestions = function() {
+            const questions = [
+                "Какие у вас тарифы?",
+                "У меня проблемы с интернетом",
+                "Как оплатить услуги?"
+            ];
+
+            questions.forEach((q, index) => {
+                setTimeout(() => {
+                    messageInput.value = q;
+                    sendMessage();
+                }, index * 8000);
+            });
+        };
+
+        console.log('🚀 SMITAI Smart Chat загружен');
+        console.log('🧪 Тестовые функции:');
+        console.log('   testBilling() - тест биллинга');
+        console.log('   testNewClient() - тест нового клиента');
+        console.log('   testQuestions() - тест вопросов');
+    </script>
+</body>
+</html>

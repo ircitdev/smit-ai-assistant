@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMITAI Chat Interface</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 800px;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            text-align: center;
+            padding: 10px 0;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0;
+            color: #333;
+            font-size: 1.8em;
+        }
+        .status {
+            background: #e8f5e8;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .chat-messages {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            margin-bottom: 15px;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        .user-message {
+            background: #007bff;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+        .assistant-message {
+            background: #f1f1f1;
+            color: #333;
+            border-left: 4px solid #4CAF50;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .send-button {
+            padding: 12px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .send-button:hover {
+            background: #0056b3;
+        }
+        .send-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .test-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .test-button {
+            padding: 5px 10px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+        .test-button:hover {
+            background: #e9ecef;
+            border-color: #007bff;
+        }
+        .loading {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="header">
+            <h1>🤖 SMITAI Chat</h1>
+            <p style="margin: 5px 0; color: #666;">Интеллектуальный помощник СМИТ</p>
+        </div>
+
+        <div class="status">
+            <strong>🟢 Статус:</strong> Агент активен (ID: BrcbULBlqy) |
+            <strong>Сервер:</strong> http://localhost:8800
+        </div>
+
+        <div class="test-buttons">
+            <span style="font-weight: bold; margin-right: 10px;">Быстрые тесты:</span>
+            <button class="test-button" onclick="sendTestMessage('Здравствуйте, мой номер +79123456789')">📞 Входящий звонок</button>
+            <button class="test-button" onclick="sendTestMessage('Хочу подключить интернет по адресу Москва, ул. Ленина 10')">🏠 Новый клиент</button>
+            <button class="test-button" onclick="sendTestMessage('Какая у меня задолженность?')">💰 Задолженность</button>
+            <button class="test-button" onclick="sendTestMessage('Какие тарифы для частного дома?')">📋 Тарифы</button>
+            <button class="test-button" onclick="sendTestMessage('Не работает интернет')">🔧 Техподдержка</button>
+            <button class="test-button" onclick="sendTestMessage('Техподдержка')">🛠️ Поддержка</button>
+            <button class="test-button" onclick="sendTestMessage('Обещанный платеж')">💳 Обещанный платеж</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="assistant-message">
+                🤖 Привет! Я <strong>SMITAI</strong> - ваш виртуальный помощник интернет-провайдера СМИТ.<br><br>
+
+                📋 <strong>Мои возможности:</strong><br>
+                • <strong>scenario_entry</strong> - Проверка договора по номеру телефона<br>
+                • <strong>scenario_new_client</strong> - Подключение новых клиентов<br>
+                • <strong>scenario_debt</strong> - Работа с задолженностями и обещанными платежами<br>
+                • <strong>scenario_support</strong> - Техническая поддержка и диагностика<br><br>
+
+                🔧 <strong>Интеграции:</strong><br>
+                • amoCRM - автоматическое создание лидов<br>
+                • FreeScout - создание тикетов техподдержки<br>
+                • GAS система - управление заявками<br>
+                • Биллинг система - проверка балансов<br><br>
+
+                🚀 <strong>Попробуйте один из быстрых тестов выше или напишите свой вопрос!</strong>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" class="chat-input" id="messageInput" placeholder="Введите ваше сообщение..." onkeypress="handleKeyPress(event)">
+            <button class="send-button" onclick="sendMessage()" id="sendButton">Отправить</button>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+
+        function addMessage(content, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'assistant-message'}`;
+            messageDiv.innerHTML = content;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addLoadingMessage() {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'message assistant-message loading';
+            loadingDiv.id = 'loading';
+            loadingDiv.innerHTML = '🤔 SMITAI думает...';
+            chatMessages.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeLoadingMessage() {
+            const loading = document.getElementById('loading');
+            if (loading) {
+                loading.remove();
+            }
+        }
+
+        async function sendMessageToAgent(message) {
+            try {
+                // В реальной интеграции здесь был бы запрос к Parlant API
+                // Пока что симулируем ответ SMITAI
+                addLoadingMessage();
+
+                // Симуляция времени ответа
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                removeLoadingMessage();
+
+                // Симуляция умного ответа на основе входящего сообщения
+                let response = generateSmartResponse(message);
+                addMessage(response);
+
+            } catch (error) {
+                removeLoadingMessage();
+                addMessage('❌ Ошибка соединения с SMITAI. Проверьте, что сервер запущен на http://localhost:8800');
+            }
+        }
+
+        function generateSmartResponse(message) {
+            const lowerMessage = message.toLowerCase();
+
+            // SCENARIO_ENTRY: Входной сценарий - проверка по номеру
+            if (lowerMessage.includes('номер') && lowerMessage.includes('+7')) {
+                return `📋 <strong>Выполняю scenario_entry...</strong><br><br>
+                        🔄 <strong>1. fetch_billing_by_phone("+79123456789")...</strong><br>
+                        ✅ <strong>Договор найден в биллинге:</strong><br>
+                        • Клиент: Иванов И.И.<br>
+                        • Договор: 12345678<br>
+                        • Тариф: "Домашний Интернет 100"<br>
+                        • Баланс: -150 руб.<br>
+                        • Услуга: Активна<br><br>
+
+                        🔄 <strong>2. check_outage_gas("Москва, ул. Ленина 10")...</strong><br>
+                        ✅ Массовых сбоев в районе не обнаружено<br><br>
+
+                        🔄 <strong>3. create_lead_amocrm(pipeline="b2c")...</strong><br>
+                        ✅ Лид создан в amoCRM (ID: 12345)<br><br>
+
+                        💰 <strong>Обнаружена задолженность 150 руб.</strong><br>
+                        Переходим в сценарий обработки долгов...<br>
+                        Могу помочь с оплатой или оформить обещанный платеж.`;
+            }
+
+            // SCENARIO_NEW_CLIENT: Новый клиент
+            if (lowerMessage.includes('подключить') || lowerMessage.includes('интернет')) {
+                return `🏠 <strong>Выполняю scenario_new_client...</strong><br><br>
+                        🔄 <strong>1. check_address_gas("Москва, ул. Ленина 10")...</strong><br>
+                        ✅ Техническая возможность подключения есть<br>
+                        • Зона покрытия: Центральная<br>
+                        • Тип подключения: FTTB (оптика до дома)<br><br>
+
+                        🔄 <strong>2. get_tariffs_gas(active=true)...</strong><br>
+                        📋 <strong>Доступные тарифы:</strong><br>
+                        • "Домашний 100" - 990 руб/мес (100 Мбит/с)<br>
+                        • "Семейный 200" - 1490 руб/мес (200 Мбит/с)<br>
+                        • "Максимум 500" - 2490 руб/мес (500 Мбит/с)<br><br>
+
+                        🔄 <strong>3. get_addons_gas()...</strong><br>
+                        📦 <strong>Дополнительные услуги:</strong><br>
+                        • ТВ пакет "Базовый" - 200 руб/мес<br>
+                        • Wi-Fi роутер в аренду - 100 руб/мес<br>
+                        • Статический IP - 150 руб/мес<br><br>
+
+                        🔄 <strong>4. create_lead_amocrm(pipeline="b2c_new")...</strong><br>
+                        ✅ Лид создан в amoCRM для нового клиента<br><br>
+
+                        🔄 <strong>5. append_lead_gas()...</strong><br>
+                        ✅ Заявка добавлена в систему GAS<br><br>
+
+                        Какой тариф вас интересует для оформления заявки?`;
+            }
+
+            if (lowerMessage.includes('задолженность') || lowerMessage.includes('долг')) {
+                return `💰 Проверяю вашу задолженность...<br><br>
+                        📊 <strong>Текущий баланс:</strong> -150 руб.<br>
+                        📅 Последний платеж: 15.08.2024<br>
+                        💳 Сумма к доплате: 150 руб.<br><br>
+                        🔄 <strong>Варианты оплаты:</strong><br>
+                        • Банковская карта<br>
+                        • СБП (Система быстрых платежей)<br>
+                        • Банковский перевод<br><br>
+                        Могу также оформить обещанный платеж на 3 дня.`;
+            }
+
+            if (lowerMessage.includes('тариф')) {
+                return `📋 <strong>Актуальные тарифы для частного дома:</strong><br><br>
+                        🏠 <strong>Базовый 50</strong> - 790 руб/мес<br>
+                        • Скорость: до 50 Мбит/с<br>
+                        • Безлимитный интернет<br><br>
+                        🏠 <strong>Домашний 100</strong> - 990 руб/мес<br>
+                        • Скорость: до 100 Мбит/с<br>
+                        • + ТВ пакет "Базовый"<br><br>
+                        🏠 <strong>Семейный 200</strong> - 1490 руб/мес<br>
+                        • Скорость: до 200 Мбит/с<br>
+                        • + ТВ пакет "Расширенный"<br>
+                        • + Wi-Fi роутер в аренду<br><br>
+                        Хотите узнать больше о каком-то тарифе?`;
+            }
+
+            // SCENARIO_DEBT: Обещанный платеж
+            if (lowerMessage.includes('обещанный платеж') || lowerMessage.includes('обещанный платёж')) {
+                return `💳 <strong>Выполняю scenario_debt...</strong><br><br>
+                        📋 <strong>Данные для оформления:</strong><br>
+                        • Договор: найден по номеру +79123456789<br>
+                        • Клиент: Иванов И.И.<br>
+                        • Сумма задолженности: 150 руб.<br><br>
+
+                        🔄 <strong>1. promise_payment(contract_number="12345678", amount=150.0)...</strong><br>
+                        ✅ <strong>Обещанный платеж успешно оформлен!</strong><br>
+                        • Номер договора: 12345678<br>
+                        • Сумма: 150 руб.<br>
+                        • Комиссия: 10 руб.<br>
+                        • Статус: Активирован<br><br>
+
+                        🔄 <strong>2. create_lead_amocrm(pipeline="debt")...</strong><br>
+                        ✅ Лид автоматически создан в amoCRM (воронка задолженностей)<br>
+                        • Название: "Задолженность (СМИТ)"<br>
+                        • Источник: "inbound_chat"<br>
+                        • Заметки: "Оформлен обещанный платеж 150 руб."<br><br>
+
+                        🎉 <strong>Ваши услуги будут восстановлены в течение 15 минут.</strong><br><br>
+
+                        ⚠️ <strong>Важно!</strong> Необходимо внести реальный платеж в течение 3 дней.<br>
+                        📈 Событие зафиксировано в CRM для отслеживания.`;
+            }
+
+
+            // SCENARIO_SUPPORT: Техподдержка
+            if (lowerMessage.includes('не работает') || lowerMessage.includes('проблема') || lowerMessage.includes('техподдержка')) {
+                return `🔧 <strong>Выполняю scenario_support...</strong><br><br>
+                        📋 <strong>Сбор информации о проблеме:</strong><br>
+                        • Что не работает: Интернет<br>
+                        • На каких устройствах: Все<br>
+                        • Когда началось: Сегодня утром<br>
+                        • Характер: Постоянная проблема<br><br>
+
+                        🔄 <strong>1. ping_router(contract_number="12345678")...</strong><br>
+                        ❌ <strong>Диагностика роутера:</strong><br>
+                        • Статус: Offline<br>
+                        • Потеря пакетов: 100%<br>
+                        • Задержка: N/A<br><br>
+
+                        🔄 <strong>2. create_freescout_ticket()...</strong><br>
+                        ✅ <strong>Тикет создан в системе техподдержки:</strong><br>
+                        • Номер тикета: #TS-2024-001234<br>
+                        • Приоритет: Высокий<br>
+                        • Описание: "Полное отсутствие связи с роутером"<br>
+                        • Назначен: Техническому специалисту<br><br>
+
+                        🔄 <strong>3. schedule_callback()...</strong><br>
+                        ✅ Запланирован обратный звонок технического специалиста<br>
+                        • Время: В течение 2 часов<br>
+                        • Специалист: Техническая поддержка СМИТ<br><br>
+
+                        📞 <strong>Ваш запрос зарегистрирован!</strong><br>
+                        Технический специалист свяжется с вами в ближайшее время для решения проблемы.`;
+            }
+
+            // Общий ответ
+            return `Понял ваш запрос: "${message}"<br><br>
+                    🤖 Я SMITAI и могу помочь с:<br>
+                    📞 Проверкой договора по номеру телефона<br>
+                    🏠 Подключением новых услуг<br>
+                    💰 Вопросами по оплате и задолженности<br>
+                    📋 Информацией о тарифах<br>
+                    🔧 Технической поддержкой<br><br>
+                    Попробуйте один из быстрых тестов или уточните ваш вопрос!`;
+        }
+
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, true);
+            messageInput.value = '';
+            sendButton.disabled = true;
+
+            sendMessageToAgent(message).finally(() => {
+                sendButton.disabled = false;
+                messageInput.focus();
+            });
+        }
+
+        function sendTestMessage(message) {
+            messageInput.value = message;
+            sendMessage();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Фокус на поле ввода при загрузке
+        messageInput.focus();
+    </script>
+</body>
+</html>

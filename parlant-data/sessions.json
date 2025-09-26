@@ -1,0 +1,140 @@
+{
+  "metadata": [
+    {
+      "id": "LIHmrou9pX",
+      "version": "0.6.0"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "hEgpgLn8I0",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:48:51.523201+00:00",
+      "customer_id": "guest",
+      "agent_id": "ze2Aeg5WF1",
+      "mode": "auto",
+      "title": "New Conversation",
+      "consumption_offsets": {
+        "client": 0
+      },
+      "agent_states": []
+    }
+  ],
+  "events": [
+    {
+      "id": "XV0NktIglR",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:48:51.539594+00:00",
+      "session_id": "hEgpgLn8I0",
+      "source": "customer",
+      "kind": "message",
+      "offset": 0,
+      "correlation_id": "R70UJfFAxtn",
+      "data": {
+        "message": "+79371944417",
+        "participant": {
+          "id": "guest",
+          "display_name": "Guest"
+        },
+        "flagged": false,
+        "tags": []
+      },
+      "deleted": false
+    },
+    {
+      "id": "EmjEfssUcF",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:48:51.545595+00:00",
+      "session_id": "hEgpgLn8I0",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 1,
+      "correlation_id": "R70UJfFAxtn::process",
+      "data": {
+        "status": "acknowledged",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "XQssSbswTG",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:48:53.455450+00:00",
+      "session_id": "hEgpgLn8I0",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 2,
+      "correlation_id": "R70UJfFAxtn::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "vvK6An0nE8",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:48:54.718199+00:00",
+      "session_id": "hEgpgLn8I0",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 3,
+      "correlation_id": "R70UJfFAxtn::process",
+      "data": {
+        "status": "processing",
+        "data": {
+          "stage": "Interpreting"
+        }
+      },
+      "deleted": false
+    },
+    {
+      "id": "ij9fcifwlF",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:48:54.828808+00:00",
+      "session_id": "hEgpgLn8I0",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 4,
+      "correlation_id": "R70UJfFAxtn::process",
+      "data": {
+        "status": "typing",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "9lm5ZGl4wb",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:48:57.978482+00:00",
+      "session_id": "hEgpgLn8I0",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 5,
+      "correlation_id": "R70UJfFAxtn::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "5rIV6tc9fw",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:48:58.024708+00:00",
+      "session_id": "hEgpgLn8I0",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 6,
+      "correlation_id": "R70UJfFAxtn::process",
+      "data": {
+        "status": "error",
+        "data": {
+          "exception": "['Traceback (most recent call last):\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\engines\\\\alpha\\\\message_generator.py\", '\n 'line 245, in _do_generate_events\\n'\n '    generation_info, response_message = await '\n 'self._generate_response_message(\\n'\n '                                        '\n '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\engines\\\\alpha\\\\message_generator.py\", '\n 'line 703, in _generate_response_message\\n'\n '    message_event_response = await self._schematic_generator.generate(\\n'\n '                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\nlp\\\\policies.py\", '\n 'line 135, in wrapped_func\\n'\n '    return await func(state, *args, **kwargs)\\n'\n '           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\nlp\\\\policies.py\", '\n 'line 144, in wrapped_func\\n'\n '    return await policy.apply(state, func, *args, **kwargs)\\n'\n '           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\nlp\\\\policies.py\", '\n 'line 60, in apply\\n'\n '    return await func(state, *args, **kwargs)\\n'\n '           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\nlp\\\\policies.py\", '\n 'line 144, in wrapped_func\\n'\n '    return await policy.apply(state, func, *args, **kwargs)\\n'\n '           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\nlp\\\\policies.py\", '\n 'line 60, in apply\\n'\n '    return await func(state, *args, **kwargs)\\n'\n '           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\nlp\\\\policies.py\", '\n 'line 125, in wrapped_func\\n'\n '    return await func(*args, **kwargs)\\n'\n '           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\adapters\\\\nlp\\\\openai_service.py\", '\n 'line 137, in generate\\n'\n '    return await self._do_generate(prompt, hints)\\n'\n '           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\adapters\\\\nlp\\\\openai_service.py\", '\n 'line 193, in _do_generate\\n'\n '    response = await self._client.chat.completions.create(\\n'\n '               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\openai\\\\resources\\\\chat\\\\completions\\\\completions.py\", '\n 'line 2585, in create\\n'\n '    return await self._post(\\n'\n '           ^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\openai\\\\_base_client.py\", '\n 'line 1794, in post\\n'\n '    return await self.request(cast_to, opts, stream=stream, '\n 'stream_cls=stream_cls)\\n'\n '           '\n '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\openai\\\\_base_client.py\", '\n 'line 1594, in request\\n'\n '    raise self._make_status_error_from_response(err.response) from None\\n',\n \"openai.AuthenticationError: Error code: 401 - {'error': {'message': \"\n \"'Incorrect API key provided: \"\n 'sk-proj-********************************************************************************************************************************************************wUwA. '\n \"You can find your API key at https://platform.openai.com/account/api-keys.', \"\n \"'type': 'invalid_request_error', 'param': None, 'code': \"\n \"'invalid_api_key'}}\\n\",\n '\\nThe above exception was the direct cause of the following exception:\\n\\n',\n 'Traceback (most recent call last):\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\engines\\\\alpha\\\\engine.py\", '\n 'line 173, in process\\n'\n '    await self._do_process(loaded_context)\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\engines\\\\alpha\\\\engine.py\", '\n 'line 305, in _do_process\\n'\n '    message_generation_inspections = await self._generate_messages(context, '\n 'latch)\\n'\n '                                     '\n '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\engines\\\\alpha\\\\engine.py\", '\n 'line 874, in _generate_messages\\n'\n '    for event_generation_result in await self._get_message_composer(\\n'\n '                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\engines\\\\alpha\\\\message_generator.py\", '\n 'line 156, in generate_response\\n'\n '    return await self._do_generate_events(\\n'\n '           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n',\n '  File '\n '\"C:\\\\scripts\\\\smit\\\\2assistant\\\\.venv\\\\Lib\\\\site-packages\\\\parlant\\\\core\\\\engines\\\\alpha\\\\message_generator.py\", '\n 'line 272, in _do_generate_events\\n'\n '    raise MessageCompositionError() from last_generation_exception\\n',\n 'parlant.core.engines.alpha.message_event_composer.MessageCompositionError: '\n 'Message composition failed\\n']"
+        }
+      },
+      "deleted": false
+    }
+  ],
+  "inspections": []
+}

@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(.venv/Scripts/python.exe start_parlant_rest.py:*)",
+      "Bash(.venv/Scripts/python.exe smitai_api_server.py:*)",
+      "Bash(.venv/Scripts/parlant-server.exe:*)",
+      "Bash(cmd /c:*)",
+      "Bash(.venv/Scripts/python.exe create_smitai_agent.py:*)",
+      "Bash(.venv/Scripts/python.exe test_billing.py:*)",
+      "Bash(.venv/Scripts/python.exe:*)",
+      "Bash(curl:*)",
+      "Bash(python:*)",
+      "Bash(taskkill:*)",
+      "Bash(set OPENAI_API_KEY=your_api_key)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "WebFetch(domain:www.parlant.io)",
+      "WebFetch(domain:www.postman.com)",
+      "Bash(.venvScriptsparlant-server.exe run --openai --port 8800 --module smitai_parlant_module)",
+      "Bash(.venv\\Scripts\\parlant-server.exe run --openai --port 8800 --module smitai_parlant_module)",
+      "Bash(powershell:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(chcp:*)",
+      "Bash(set PYTHONIOENCODING=utf-8)",
+      "Bash(if exist .venvScriptspython.exe echo \"Virtual environment exists\" else echo \"Virtual environment not found\")",
+      "Bash(timeout:*)",
+      "Bash(.run_smitai_dev.ps1 -NoHold)",
+      "Bash(tasklist:*)",
+      "Bash(.venv\\Scripts\\python.exe start_smitai_server.py:*)",
+      "Bash(git clone:*)",
+      "Bash(start:*)",
+      "Bash(tar:*)",
+      "Bash(ssh:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

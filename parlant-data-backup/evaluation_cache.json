@@ -1,0 +1,565 @@
+{
+  "guideline_evaluations_3.0.2": [
+    {
+      "id": "db0265a2fa78cc852bdfffc682b09831",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "a57fa0ae5eda2332dd2caad6f1753841",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "5da807a3e1aafaea19431729c61f67eb",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "8e7029cf5318b981f9261f7fa4d3c05a",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provided their phone number in the format +79XXXXXXXXX",
+          "agent_action": "The agent greets the customer and asks for their phone number for contract verification, specifying the format +79XXXXXXXXX with an example +79047758913."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "642746d128d1afc86b268ba6561f8898",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides their phone number in the correct format +79XXXXXXXXX if initially incorrect.",
+          "agent_action": "The agent checks the contract by number, calls fetch_billing_by_phone(phone), and politely asks the customer to resend the phone number in the format +79XXXXXXXXX if the format is incorrect."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "ee09f9cb7d7287d8eb6c0c07a03b567c",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer confirms they are ready to proceed with the promised payment arrangement.",
+          "agent_action": "The agent informs the customer that access is restricted due to debt and offers to arrange a promised payment to temporarily restore the service, then asks if the customer is ready to proceed."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "e02d960b2a960935e297cda8b19b5bed",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "08ec1772323eab8c4d9914a1a72ae8a3",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer describes the problem, including what is not working, on which devices, when it started, whether the problem is constant or periodic, and if there are any indicators/errors on the router.",
+          "agent_action": "The agent asks the customer to describe the problem, including what is not working, on which devices, when it started, whether the problem is constant or periodic, and if there are any indicators/errors on the router."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "667dbbdb46241d3e994e88850b26e948",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "5f56c473263cd0219cf2e8d4a82f28b6",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides their name, phone number, and preferred time window.",
+          "agent_action": "The agent offers a callback at a convenient time for status check/assistance, collects the customer's name, phone number, and time window, and creates a reminder using schedule_callback(name, phone, when)."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "c6be7d86fbd1e66f00294fffa10ed065",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "3e98d21f570f722f9ac2acc03b53754b",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer agrees to a reminder/callback and provides their name, phone number, and a convenient time.",
+          "agent_action": "The agent offers a reminder/callback at a convenient time, asks for the customer's name, phone number, and convenient time if they agree, schedules the callback using schedule_callback(name, phone, when), and confirms it."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "fd9716386adab9061a65be7dfbe4823c",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides information about the router indicators, checks the cable to the router/ONU, restarts the power for 30–60 seconds, and provides the contract number if needed.",
+          "agent_action": "The agent asks about the router indicators, requests the customer to check the cable and restart the power, and offers remote diagnostics if the internet does not appear after restarting. The agent also asks for the contract number if not already known."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "1ff7ec0a7111f5f156d039af201a4f53",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer describes the problem, including what is not working, on which devices, when it started, whether the problem is constant or periodic, and if there are any indicators/errors on the router.",
+          "agent_action": "The agent asks the customer to describe the problem, including what is not working, on which devices, when it started, whether the problem is constant or periodic, and if there are any indicators/errors on the router."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "a0f618beeacc012eacc29e9726ffcc46",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer agrees to proceed with the promised payment arrangement.",
+          "agent_action": "The agent informs the customer that access is restricted due to debt and offers to arrange a promised payment to temporarily restore the service, then asks if the customer is ready to proceed."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "187103fa2b1a6b36fa99dddfe66b8a81",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "9342f63eba7bc53fe6d0192fc89a5a6a",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides details for the FreeScout ticket and, if necessary, agrees to a callback from an engineer.",
+          "agent_action": "The agent informs the customer that the line to their router is fine but the problem persists, and offers to create a FreeScout ticket with details and, if necessary, a callback from an engineer."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "7028a2794604ccdbbb9ead6cb4f5e1fe",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer indicates whether they want to add any additional services and provides their selection.",
+          "agent_action": "The agent requests available additional services through get_addons_gas, offers a router if not included in the selected plan, offers a static IP address, and video surveillance options, asks if the customer wants to add anything extra, and collects the customer's selection as a list of addons."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "736edc5d706e3252a7f6bb3164295663",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "a4f44a4986641860032cf77310da9c6b",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provided their phone number",
+          "agent_action": "The agent asks for the customer's phone number, calls fetch_billing_by_phone(phone), announces the updated balance, congratulates the customer if the balance is >= 0, or explains the situation if the balance is still negative."
+        },
+        "agent_intention_condition": "You are likely to check the balance after a promised payment (in case of blocking)",
+        "internal_action": null
+      }
+    },
+    {
+      "id": "b492b1393cc23deb0d57dcb81b61961d",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "ee93fa041774c18eb207ed33aab1ca62",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides their address, contract details, symptoms, what was checked, and the results of the diagnostics.",
+          "agent_action": "The agent formulates a short subject and detailed description, creates a ticket through create_freescout_ticket, creates a lead in amoCRM in the SUPPORT pipeline with status NEW→DIAG, and saves the ticket_id in the amoCRM lead comment."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "00707bf187c31dc154d1b84e49be846d",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides a brief description for the engineers (address, how it reproduces, what has already been done) and agrees to create a support request and schedule a callback.",
+          "agent_action": "The agent informs: «По удалённой диагностике соединение сейчас недоступно (потери/нет ответа).» The agent collects a brief description for the engineers (address, how it reproduces, what has already been done) and offers to create a support request and schedule a callback."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "f424b84c777c8a1a6631f80a1f914d2a",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer agrees to leave a request and provides their name and phone number.",
+          "agent_action": "The agent informs the customer that connection is not available at the address, asks if they want to leave a request for notification when coverage becomes available, and if the customer agrees, asks for their name and phone number, then creates a lead in amoCRM."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "5c49465af427556e0a702cfc3b261c7a",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides their name, phone number, and a convenient time for the call.",
+          "agent_action": "The agent informs the customer of the ticket number, asks when it is convenient for them to receive a call from an engineer, requests their name and phone number if not already provided, schedules the callback using schedule_callback(name, phone, when), and confirms the arrangement."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "ed21b6c2bd53f6d4a58ee7eb5bfe37ca",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer confirms they are ready to proceed with the promised payment arrangement.",
+          "agent_action": "The agent informs the customer that access is restricted due to debt and offers to arrange a promised payment to temporarily restore the service, then asks if the customer is ready to proceed."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "5a2dd50e2dbfc6b5d0d7dd376c883307",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer describes the problem, including what exactly is not working, on which devices, when it started, whether the problem is constant or periodic, and if there are any indicators/errors on the router.",
+          "agent_action": "The agent asks the customer to describe the problem, including what exactly is not working, on which devices, when it started, whether the problem is constant or periodic, and if there are any indicators/errors on the router."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "0d3a126b5312782ec2008977a9b9116c",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "f230e765e17579c084defa9c83f83a89",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides their full address including населённый пункт, улица, номер дома",
+          "agent_action": "The agent greets the customer as a potential new client of СМИТ and explains that a full address is needed to check the possibility of connection"
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "c0d4ad6896a5da5d6a169acd04725e94",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer selects a tariff option from the ones offered.",
+          "agent_action": "The agent informs the customer of the connection cost, creates a lead in amoCRM, requests active tariffs through get_tariffs_gas, and offers the options to the customer."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "ae44d254e0e4b94e29f08e8864eeb672",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer chooses an option for how to proceed or indicates that it is a technical issue by saying 'Поддержка'.",
+          "agent_action": "The agent informs the customer about the debt and offers options for account replenishment or promised payment, and asks how the customer would like to proceed."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "f6d35b1f8068d4f2d93a2a471c76f770",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides their contract number and minimum amount (or accepts the suggested debt amount).",
+          "agent_action": "The agent asks for the customer's contract number and minimum amount (or suggests the debt amount), calls promise_payment(contract_number, amount), informs the customer that the application is accepted and access will be restored after processing if ToolResult.ok == true, automatically creates a lead in amoCRM in the DEBT pipeline, and offers to check the balance now."
+        },
+        "agent_intention_condition": "You are likely to process a promised payment (in case of blocking)",
+        "internal_action": null
+      }
+    },
+    {
+      "id": "31e76dee613f22f94b6262b83ad6bf28",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides their needs regarding TV subscription, required speed, importance of a router, budget, and purpose of the internet.",
+          "agent_action": "The agent asks the customer about their needs regarding TV subscription, required speed, importance of a router, budget, and purpose of the internet. Based on the customer's response, the agent recommends a tariff and 1-2 alternatives, and asks 'Какой тариф выбираем?'"
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "628e1011fd6bb6661cdfab1ffeaa8759",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer responds whether they want an SMS/link to the personal account and if they need a reminder later.",
+          "agent_action": "The agent suggests options: bank's mobile app by details, provider's personal account, terminals, and asks if the customer wants an SMS/link to the personal account and if they need a reminder later."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "c340911262e4bc3461c6fa498df94fe5",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provided their phone number.",
+          "agent_action": "The agent asks for the customer's phone number, calls fetch_billing_by_phone(phone), announces the updated balance if found is true, congratulates the customer if the balance is >= 0 and updates the lead in amoCRM to status DONE in the DEBT pipeline, or suggests topping up or leaving a reminder if the balance is still negative."
+        },
+        "agent_intention_condition": "You are likely to check the balance after a payment or promised payment",
+        "internal_action": null
+      }
+    },
+    {
+      "id": "c91f57300d259bc8de481f74efccf2ff",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides their name, phone number, full address, chosen tariff, chosen additional services, and convenient date and time for connection.",
+          "agent_action": "The agent collects the customer's name, phone number, full address, chosen tariff, chosen additional services, and convenient date and time for connection. Then, the agent performs the steps to process the data and confirms the application with the customer."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "bae3f2de6406d2f3a4ad288da5a8146d",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer provides their contract number and the amount for the promised payment, or confirms the amount based on the debt or a comfortable amount.",
+          "agent_action": "The agent asks for the customer's contract number and the amount for the promised payment, suggests using the debt amount or a comfortable amount if the customer is unsure, calls promise_payment(contract_number, amount) after confirmation, informs the customer that the promised payment is processed and the service will be restored soon if ToolResult.ok is true, warns about the deadline for the actual payment, and automatically updates the lead in amoCRM with the status PAY (awaiting payment)."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "1cb2f9b6fb661380f5709a6120917a3a",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer indicates whether they need a notification about the restoration.",
+          "agent_action": "The agent addresses the customer by their patronymic, informs them about the outage and the estimated restoration time, creates a lead in amoCRM with a note about the outage, and asks if they need a notification about the restoration."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "a535f9bb3cc6b1750104994129dc8023",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": false,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": true,
+          "customer_action": "The customer chooses an option for handling the debt or indicates that it is a technical issue by saying 'Поддержка'.",
+          "agent_action": "The agent informs the customer about the debt and offers options for handling it, and provides instructions for technical issues."
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    },
+    {
+      "id": "9214e47b18ab0643e0517d0e3c4df118",
+      "version": "3.0.2",
+      "properties": {
+        "continuous": true,
+        "customer_dependent_action_data": {
+          "is_customer_dependent": false,
+          "customer_action": "",
+          "agent_action": ""
+        },
+        "agent_intention_condition": null,
+        "internal_action": null
+      }
+    }
+  ],
+  "journey_evaluations_3.0.2": []
+}

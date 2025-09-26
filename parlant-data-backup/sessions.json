@@ -1,0 +1,890 @@
+{
+  "metadata": [
+    {
+      "id": "XykV855gZT",
+      "version": "0.6.0"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "HllHy371lj",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:22:04.596249+00:00",
+      "customer_id": "guest",
+      "agent_id": "ze2Aeg5WF1",
+      "mode": "auto",
+      "title": "New Conversation",
+      "consumption_offsets": {
+        "client": 0
+      },
+      "agent_states": [
+        {
+          "correlation_id": "RBjMgRNs0LP::process",
+          "applied_guideline_ids": [],
+          "journey_paths": {}
+        }
+      ]
+    },
+    {
+      "id": "6FFnyl4Ebp",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:12:20.619459+00:00",
+      "customer_id": "guest",
+      "agent_id": "FGCDaoyyS7",
+      "mode": "auto",
+      "title": "New Conversation",
+      "consumption_offsets": {
+        "client": 0
+      },
+      "agent_states": [
+        {
+          "correlation_id": "R3wI3CSSADm::process",
+          "applied_guideline_ids": [],
+          "journey_paths": {}
+        }
+      ]
+    },
+    {
+      "id": "kxQM53l1kt",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:42:29.804382+00:00",
+      "customer_id": "guest",
+      "agent_id": "FGCDaoyyS7",
+      "mode": "auto",
+      "title": "New Conversation",
+      "consumption_offsets": {
+        "client": 0
+      },
+      "agent_states": [
+        {
+          "correlation_id": "R8JQdLBixZK::process",
+          "applied_guideline_ids": [],
+          "journey_paths": {}
+        }
+      ]
+    },
+    {
+      "id": "kHt9OJA71B",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:39:15.181121+00:00",
+      "customer_id": "guest",
+      "agent_id": "FGCDaoyyS7",
+      "mode": "auto",
+      "title": "New Conversation",
+      "consumption_offsets": {
+        "client": 0
+      },
+      "agent_states": [
+        {
+          "correlation_id": "RDd0qCajkyR::process",
+          "applied_guideline_ids": [],
+          "journey_paths": {}
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "Ape5jQbf1E",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:22:04.609689+00:00",
+      "session_id": "HllHy371lj",
+      "source": "customer",
+      "kind": "message",
+      "offset": 0,
+      "correlation_id": "RBjMgRNs0LP",
+      "data": {
+        "message": "Привет",
+        "participant": {
+          "id": "guest",
+          "display_name": "Guest"
+        },
+        "flagged": false,
+        "tags": []
+      },
+      "deleted": false
+    },
+    {
+      "id": "gjwhVdvh4X",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:22:04.614523+00:00",
+      "session_id": "HllHy371lj",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 1,
+      "correlation_id": "RBjMgRNs0LP::process",
+      "data": {
+        "status": "acknowledged",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "NzsPOaYTsy",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:22:06.626943+00:00",
+      "session_id": "HllHy371lj",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 2,
+      "correlation_id": "RBjMgRNs0LP::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "FCOZpdSqfV",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:22:08.204605+00:00",
+      "session_id": "HllHy371lj",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 3,
+      "correlation_id": "RBjMgRNs0LP::process",
+      "data": {
+        "status": "processing",
+        "data": {
+          "stage": "Interpreting"
+        }
+      },
+      "deleted": false
+    },
+    {
+      "id": "IbnUy5qfoB",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:22:08.320404+00:00",
+      "session_id": "HllHy371lj",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 4,
+      "correlation_id": "RBjMgRNs0LP::process",
+      "data": {
+        "status": "typing",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "OfoIML5KIB",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:22:30.201858+00:00",
+      "session_id": "HllHy371lj",
+      "source": "ai_agent",
+      "kind": "message",
+      "offset": 5,
+      "correlation_id": "RBjMgRNs0LP::process",
+      "data": {
+        "message": "Привет! Как я могу помочь вам сегодня?",
+        "participant": {
+          "id": "ze2Aeg5WF1",
+          "display_name": "Default Agent"
+        }
+      },
+      "deleted": false
+    },
+    {
+      "id": "tqycTdcDQx",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:22:30.204858+00:00",
+      "session_id": "HllHy371lj",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 6,
+      "correlation_id": "RBjMgRNs0LP::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "kQIwWpPBsv",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:12:20.715839+00:00",
+      "session_id": "6FFnyl4Ebp",
+      "source": "customer",
+      "kind": "message",
+      "offset": 0,
+      "correlation_id": "R3wI3CSSADm",
+      "data": {
+        "message": "+79371944417",
+        "participant": {
+          "id": "guest",
+          "display_name": "Guest"
+        },
+        "flagged": false,
+        "tags": []
+      },
+      "deleted": false
+    },
+    {
+      "id": "Y0fza4Auy6",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:12:20.723844+00:00",
+      "session_id": "6FFnyl4Ebp",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 1,
+      "correlation_id": "R3wI3CSSADm::process",
+      "data": {
+        "status": "acknowledged",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "GdFjZbG4Ay",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:12:22.308412+00:00",
+      "session_id": "6FFnyl4Ebp",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 2,
+      "correlation_id": "R3wI3CSSADm::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "grWt34OuZK",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:12:23.683580+00:00",
+      "session_id": "6FFnyl4Ebp",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 3,
+      "correlation_id": "R3wI3CSSADm::process",
+      "data": {
+        "status": "processing",
+        "data": {
+          "stage": "Interpreting"
+        }
+      },
+      "deleted": false
+    },
+    {
+      "id": "WcuLrDZ4Mh",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:12:23.800982+00:00",
+      "session_id": "6FFnyl4Ebp",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 4,
+      "correlation_id": "R3wI3CSSADm::process",
+      "data": {
+        "status": "typing",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "fT6AVMyiWT",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:12:43.104856+00:00",
+      "session_id": "6FFnyl4Ebp",
+      "source": "ai_agent",
+      "kind": "message",
+      "offset": 5,
+      "correlation_id": "R3wI3CSSADm::process",
+      "data": {
+        "message": "I'm sorry, but I can't assist with phone numbers. Is there anything else I can help you with?",
+        "participant": {
+          "id": "FGCDaoyyS7",
+          "display_name": "SMITAI"
+        }
+      },
+      "deleted": false
+    },
+    {
+      "id": "ZribEIEZIX",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:12:43.110858+00:00",
+      "session_id": "6FFnyl4Ebp",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 6,
+      "correlation_id": "R3wI3CSSADm::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "BIO03ZJji7",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:42:29.816387+00:00",
+      "session_id": "kxQM53l1kt",
+      "source": "customer",
+      "kind": "message",
+      "offset": 0,
+      "correlation_id": "R8JQdLBixZK",
+      "data": {
+        "message": "+79371944417",
+        "participant": {
+          "id": "guest",
+          "display_name": "Guest"
+        },
+        "flagged": false,
+        "tags": []
+      },
+      "deleted": false
+    },
+    {
+      "id": "zSWwU07X5B",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:42:29.822384+00:00",
+      "session_id": "kxQM53l1kt",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 1,
+      "correlation_id": "R8JQdLBixZK::process",
+      "data": {
+        "status": "acknowledged",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "luA3IoSEI7",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:42:31.533190+00:00",
+      "session_id": "kxQM53l1kt",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 2,
+      "correlation_id": "R8JQdLBixZK::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "sVZdlxPaG0",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:42:33.521107+00:00",
+      "session_id": "kxQM53l1kt",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 3,
+      "correlation_id": "R8JQdLBixZK::process",
+      "data": {
+        "status": "processing",
+        "data": {
+          "stage": "Interpreting"
+        }
+      },
+      "deleted": false
+    },
+    {
+      "id": "A9t2EieuZD",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:42:33.630511+00:00",
+      "session_id": "kxQM53l1kt",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 4,
+      "correlation_id": "R8JQdLBixZK::process",
+      "data": {
+        "status": "typing",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "dhj5y0OeZe",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:42:55.073610+00:00",
+      "session_id": "kxQM53l1kt",
+      "source": "ai_agent",
+      "kind": "message",
+      "offset": 5,
+      "correlation_id": "R8JQdLBixZK::process",
+      "data": {
+        "message": "I'm sorry, but I can't assist with phone numbers. Is there anything else I can help you with?",
+        "participant": {
+          "id": "FGCDaoyyS7",
+          "display_name": "SMITAI"
+        }
+      },
+      "deleted": false
+    },
+    {
+      "id": "ZIbpIkXSBn",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:42:55.078624+00:00",
+      "session_id": "kxQM53l1kt",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 6,
+      "correlation_id": "R8JQdLBixZK::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "KS6SgOqHzj",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:39:15.257120+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "customer",
+      "kind": "message",
+      "offset": 0,
+      "correlation_id": "Rrqjxygai5C",
+      "data": {
+        "message": "+79371944417",
+        "participant": {
+          "id": "guest",
+          "display_name": "Guest"
+        },
+        "flagged": false,
+        "tags": []
+      },
+      "deleted": true
+    },
+    {
+      "id": "hd6x8djtnq",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:39:15.265735+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 1,
+      "correlation_id": "Rrqjxygai5C::process",
+      "data": {
+        "status": "acknowledged",
+        "data": {}
+      },
+      "deleted": true
+    },
+    {
+      "id": "QWbya6D719",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:39:17.220454+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 2,
+      "correlation_id": "Rrqjxygai5C::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": true
+    },
+    {
+      "id": "YvHoxuhNoN",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:39:18.424222+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 3,
+      "correlation_id": "Rrqjxygai5C::process",
+      "data": {
+        "status": "processing",
+        "data": {
+          "stage": "Interpreting"
+        }
+      },
+      "deleted": true
+    },
+    {
+      "id": "TF2kDPlVnb",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:39:18.544806+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 4,
+      "correlation_id": "Rrqjxygai5C::process",
+      "data": {
+        "status": "typing",
+        "data": {}
+      },
+      "deleted": true
+    },
+    {
+      "id": "5wVNd3bpqC",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:39:41.419735+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "message",
+      "offset": 5,
+      "correlation_id": "Rrqjxygai5C::process",
+      "data": {
+        "message": "I'm sorry, but I can't assist with phone number-related requests. Is there anything else I can help you with?",
+        "participant": {
+          "id": "FGCDaoyyS7",
+          "display_name": "SMITAI"
+        }
+      },
+      "deleted": true
+    },
+    {
+      "id": "UbHDRBvc3o",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:39:41.424733+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 6,
+      "correlation_id": "Rrqjxygai5C::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": true
+    },
+    {
+      "id": "y7tK8LAV9D",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:40:12.719512+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "customer",
+      "kind": "message",
+      "offset": 0,
+      "correlation_id": "RDd0qCajkyR",
+      "data": {
+        "message": "+79371944417",
+        "participant": {
+          "id": "guest",
+          "display_name": "Guest"
+        },
+        "flagged": false,
+        "tags": []
+      },
+      "deleted": false
+    },
+    {
+      "id": "FMuFTKxPMi",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:40:12.731266+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 1,
+      "correlation_id": "RDd0qCajkyR::process",
+      "data": {
+        "status": "acknowledged",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "In7oLrC6rV",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:40:14.615768+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 2,
+      "correlation_id": "RDd0qCajkyR::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "cWtmNnzA8B",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:40:16.342642+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 3,
+      "correlation_id": "RDd0qCajkyR::process",
+      "data": {
+        "status": "processing",
+        "data": {
+          "stage": "Interpreting"
+        }
+      },
+      "deleted": false
+    },
+    {
+      "id": "e1cPnbjupP",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:40:16.429052+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 4,
+      "correlation_id": "RDd0qCajkyR::process",
+      "data": {
+        "status": "typing",
+        "data": {}
+      },
+      "deleted": false
+    },
+    {
+      "id": "pgD4zZz6tJ",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:40:39.021773+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "message",
+      "offset": 5,
+      "correlation_id": "RDd0qCajkyR::process",
+      "data": {
+        "message": "I'm sorry, but I can't assist with phone numbers or contact requests. Is there anything else I can help you with?",
+        "participant": {
+          "id": "FGCDaoyyS7",
+          "display_name": "SMITAI"
+        }
+      },
+      "deleted": false
+    },
+    {
+      "id": "sPpRVPeua3",
+      "version": "0.6.0",
+      "creation_utc": "2025-09-22T11:40:39.027773+00:00",
+      "session_id": "kHt9OJA71B",
+      "source": "ai_agent",
+      "kind": "status",
+      "offset": 6,
+      "correlation_id": "RDd0qCajkyR::process",
+      "data": {
+        "status": "ready",
+        "data": {}
+      },
+      "deleted": false
+    }
+  ],
+  "inspections": [
+    {
+      "id": "hk7XkMZnsV",
+      "version": "0.6.0",
+      "session_id": "HllHy371lj",
+      "correlation_id": "RBjMgRNs0LP::process",
+      "message_generations": [
+        {
+          "generations": [
+            {
+              "schema_name": "MessageSchema",
+              "model": "openai/gpt-4o-2024-08-06",
+              "duration": 21.875452280044556,
+              "usage": {
+                "input_tokens": 10524,
+                "output_tokens": 553,
+                "extra": {
+                  "cached_input_tokens": 10496
+                }
+              }
+            }
+          ],
+          "generation_names": [
+            "message_generation"
+          ],
+          "messages": [
+            "Привет! Как я могу помочь вам сегодня?"
+          ]
+        }
+      ],
+      "preparation_iterations": [
+        {
+          "guideline_matches": [],
+          "tool_calls": [],
+          "terms": [],
+          "context_variables": [],
+          "generations": {
+            "guideline_match": {
+              "total_duration": 0.0,
+              "batches": []
+            },
+            "tool_calls": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "iFFoCcDOco",
+      "version": "0.6.0",
+      "session_id": "6FFnyl4Ebp",
+      "correlation_id": "R3wI3CSSADm::process",
+      "message_generations": [
+        {
+          "generations": [
+            {
+              "schema_name": "MessageSchema",
+              "model": "openai/gpt-4o-2024-08-06",
+              "duration": 19.29778003692627,
+              "usage": {
+                "input_tokens": 10543,
+                "output_tokens": 464,
+                "extra": {
+                  "cached_input_tokens": 10496
+                }
+              }
+            }
+          ],
+          "generation_names": [
+            "message_generation"
+          ],
+          "messages": [
+            "I'm sorry, but I can't assist with phone numbers. Is there anything else I can help you with?"
+          ]
+        }
+      ],
+      "preparation_iterations": [
+        {
+          "guideline_matches": [],
+          "tool_calls": [],
+          "terms": [],
+          "context_variables": [],
+          "generations": {
+            "guideline_match": {
+              "total_duration": 0.0,
+              "batches": []
+            },
+            "tool_calls": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ekczQqmlsd",
+      "version": "0.6.0",
+      "session_id": "kxQM53l1kt",
+      "correlation_id": "R8JQdLBixZK::process",
+      "message_generations": [
+        {
+          "generations": [
+            {
+              "schema_name": "MessageSchema",
+              "model": "openai/gpt-4o-2024-08-06",
+              "duration": 21.435449600219727,
+              "usage": {
+                "input_tokens": 10543,
+                "output_tokens": 434,
+                "extra": {
+                  "cached_input_tokens": 10496
+                }
+              }
+            }
+          ],
+          "generation_names": [
+            "message_generation"
+          ],
+          "messages": [
+            "I'm sorry, but I can't assist with phone numbers. Is there anything else I can help you with?"
+          ]
+        }
+      ],
+      "preparation_iterations": [
+        {
+          "guideline_matches": [],
+          "tool_calls": [],
+          "terms": [],
+          "context_variables": [],
+          "generations": {
+            "guideline_match": {
+              "total_duration": 0.0,
+              "batches": []
+            },
+            "tool_calls": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "PxbuTydKss",
+      "version": "0.6.0",
+      "session_id": "kHt9OJA71B",
+      "correlation_id": "Rrqjxygai5C::process",
+      "message_generations": [
+        {
+          "generations": [
+            {
+              "schema_name": "MessageSchema",
+              "model": "openai/gpt-4o-2024-08-06",
+              "duration": 22.86894392967224,
+              "usage": {
+                "input_tokens": 10543,
+                "output_tokens": 461,
+                "extra": {
+                  "cached_input_tokens": 10496
+                }
+              }
+            }
+          ],
+          "generation_names": [
+            "message_generation"
+          ],
+          "messages": [
+            "I'm sorry, but I can't assist with phone number-related requests. Is there anything else I can help you with?"
+          ]
+        }
+      ],
+      "preparation_iterations": [
+        {
+          "guideline_matches": [],
+          "tool_calls": [],
+          "terms": [],
+          "context_variables": [],
+          "generations": {
+            "guideline_match": {
+              "total_duration": 0.0,
+              "batches": []
+            },
+            "tool_calls": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "veBABe25R9",
+      "version": "0.6.0",
+      "session_id": "kHt9OJA71B",
+      "correlation_id": "RDd0qCajkyR::process",
+      "message_generations": [
+        {
+          "generations": [
+            {
+              "schema_name": "MessageSchema",
+              "model": "openai/gpt-4o-2024-08-06",
+              "duration": 22.586718320846558,
+              "usage": {
+                "input_tokens": 10543,
+                "output_tokens": 474,
+                "extra": {
+                  "cached_input_tokens": 10496
+                }
+              }
+            }
+          ],
+          "generation_names": [
+            "message_generation"
+          ],
+          "messages": [
+            "I'm sorry, but I can't assist with phone numbers or contact requests. Is there anything else I can help you with?"
+          ]
+        }
+      ],
+      "preparation_iterations": [
+        {
+          "guideline_matches": [],
+          "tool_calls": [],
+          "terms": [],
+          "context_variables": [],
+          "generations": {
+            "guideline_match": {
+              "total_duration": 0.0,
+              "batches": []
+            },
+            "tool_calls": []
+          }
+        }
+      ]
+    }
+  ]
+}

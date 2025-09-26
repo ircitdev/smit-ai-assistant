@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMITAI - Рабочий Backend с @p.tool</title>
+    <style>
+        /* ... твои стили без изменений ... */
+        body { margin:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+               background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+               min-height:100vh; display:flex; align-items:center; justify-content:center; }
+        .chat-container { background:#fff; border-radius:15px; padding:20px;
+               box-shadow:0 10px 30px rgba(0,0,0,0.2); width:90%; max-width:900px; height:700px;
+               display:flex; flex-direction:column; }
+        .header { text-align:center; padding:10px 0; border-bottom:2px solid #eee; margin-bottom:20px; }
+        .header h1 { margin:0; color:#333; font-size:1.8em; }
+        .status { background:#e8f5e8; border:2px solid #4CAF50; border-radius:8px; padding:10px; margin-bottom:20px; text-align:center; }
+        .status.error { background:#ffe8e8; border-color:#f44336; color:#c62828; }
+        .status.connecting { background:#fff3e0; border-color:#ff9800; color:#e65100; }
+        .chat-messages { flex:1; border:1px solid #ddd; border-radius:8px; padding:15px; overflow-y:auto; background:#f9f9f9; margin-bottom:15px; }
+        .message { margin-bottom:15px; padding:12px; border-radius:8px; max-width:85%; }
+        .user-message { background:#007bff; color:#fff; margin-left:auto; text-align:right; }
+        .assistant-message { background:#f1f1f1; color:#333; border-left:4px solid #4CAF50; }
+        .tool-execution { background:#e3f2fd; border:1px solid #2196F3; border-radius:6px; padding:10px; margin:10px 0; font-family:monospace; font-size:12px; }
+        .input-area { display:flex; gap:10px; }
+        .chat-input { flex:1; padding:12px; border:2px solid #ddd; border-radius:8px; font-size:16px; }
+        .send-button { padding:12px 20px; background:#007bff; color:white; border:none; border-radius:8px; cursor:pointer; font-size:16px; }
+        .send-button:hover { background:#0056b3; }
+        .send-button:disabled { background:#ccc; cursor:not-allowed; }
+        .test-buttons { display:flex; gap:8px; margin-bottom:15px; flex-wrap:wrap; }
+        .test-button { padding:8px 12px; background:#4CAF50; color:#fff; border:none; border-radius:5px; cursor:pointer; font-size:11px; }
+        .test-button:hover { background:#45a049; }
+        .tool-button { background:#ff9800; }
+        .tool-button:hover { background:#f57c00; }
+    </style>
+</head>
+<body>
+<div class="chat-container">
+    <div class="header"><h1>🔧 SMITAI - Рабочий Backend</h1></div>
+
+    <div class="status" id="status">🔄 Подключение к SMITAI backend...</div>
+
+    <div class="test-buttons">
+        <button class="test-button" onclick="sendTestMessage('+79889055844')">✅ Найден: +79889055844</button>
+        <button class="test-button" onclick="sendTestMessage('89123456789')">❌ Не найден: 89123456789</button>
+        <button class="test-button" onclick="sendTestMessage('79999999999')">❌ Не найден: 79999999999</button>
+        <button class="test-button tool-button" onclick="testTool('get_tariffs_gas', {active: true})">📋 get_tariffs_gas</button>
+        <button class="test-button tool-button" onclick="testTool('ping_router', {contract_number: '12345678'})">🔍 ping_router</button>
+        <button class="test-button" onclick="checkBackendStatus()">⚡ Проверить Backend</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+        <div class="assistant-message">
+            🤖 Привет! Я <strong>SMITAI</strong> — виртуальный помощник интернет-провайдера СМИТ.<br><br>
+            📞 <strong>Введите номер телефона для проверки клиента</strong> или выберите кнопку выше.
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" class="chat-input" id="messageInput" placeholder="Введите номер телефона (например: +79123456789)..." onkeypress="handleKeyPress(event)">
+        <button class="send-button" onclick="sendMessage()" id="sendButton">Отправить</button>
+    </div>
+</div>
+
+<script>
+const chatMessages = document.getElementById('chatMessages');
+const messageInput = document.getElementById('messageInput');
+const sendButton = document.getElementById('sendButton');
+const statusDiv = document.getElementById('status');
+
+const BACKEND_URL = 'http://localhost:8803';
+
+function updateStatus(message, type = 'default') {
+    statusDiv.textContent = message;
+    statusDiv.className = `status ${type}`;
+}
+
+function addMessage(content, isUser = false) {
+    const div = document.createElement('div');
+    div.className = `message ${isUser ? 'user-message' : 'assistant-message'}`;
+    div.innerHTML = content;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function addToolExecution(toolName, params, result) {
+    const div = document.createElement('div');
+    div.className = 'tool-execution';
+    div.innerHTML = `<strong>🔧 Tool:</strong> ${toolName}<br>
+                     <strong>📋 Params:</strong> <pre>${JSON.stringify(params, null, 2)}</pre>
+                     <strong>📤 Result:</strong><pre>${JSON.stringify(result, null, 2)}</pre>`;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function addLoadingMessage() {
+    const div = document.createElement('div');
+    div.className = 'message assistant-message';
+    div.id = 'loading';
+    div.innerHTML = '🔄 Выполняю @p.tool функцию...';
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+function removeLoadingMessage() { const n = document.getElementById('loading'); if (n) n.remove(); }
+
+// --- FIX: tools_available → tools ---
+async function checkBackendStatus() {
+    try {
+        updateStatus('🔄 Проверяю backend статус...', 'connecting');
+        const res = await fetch(`${BACKEND_URL}/status`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+        const data = await res.json();
+        updateStatus('✅ Backend работает!', 'default');
+        addMessage(`🔍 <strong>Статус Backend:</strong><br>
+                   ✅ HTTP сервер доступен<br>
+                   📊 Статус: ${data.status}<br>
+                   🛠️ Доступные инструменты: ${data.tools.length}<br>  <!-- FIX -->
+                   📡 Endpoint: ${BACKEND_URL}`);
+    } catch (err) {
+        updateStatus(`❌ Ошибка: ${err.message}`, 'error');
+        addMessage(`❌ <strong>Ошибка подключения:</strong><br>
+                   📡 ${err.message}<br>
+                   🔧 Убедитесь, что <code>smitai_api_server.py</code> запущен на порту 8803`);
+    }
+}
+
+// ВАЖНО: у тебя пока нет эндпоинта /execute_tool в API.
+// Эти кнопки будут 404 до тех пор, пока мы не добавим /execute_tool.
+// Оставляю функцию как есть, чтобы не ломать интерфейс.
+async function testTool(toolName, params) {
+    try {
+        addLoadingMessage();
+        updateStatus(`🔄 Выполняю ${toolName}...`, 'connecting');
+        const response = await fetch(`${BACKEND_URL}/execute_tool`, {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ tool: toolName, params })
+        });
+        const result = await response.json();
+        removeLoadingMessage();
+        if (result.success) {
+            updateStatus('✅ Tool выполнен успешно!', 'default');
+            addToolExecution(toolName, params, result);
+        } else {
+            updateStatus(`❌ Ошибка: ${result.error}`, 'error');
+            addMessage(`❌ <strong>Ошибка выполнения ${toolName}:</strong><br>${result.error || 'Неизвестная ошибка'}`);
+        }
+    } catch (error) {
+        removeLoadingMessage();
+        updateStatus(`❌ Ошибка: ${error.message}`, 'error');
+        addMessage(`❌ <strong>Ошибка сети:</strong><br>${error.message}`);
+    }
+}
+
+async function sendMessage() {
+    const message = messageInput.value.trim();
+    if (!message) return;
+    addMessage(message, true);
+    messageInput.value = '';
+    sendButton.disabled = true;
+
+    const phoneRegex = /(\+7|8|7)?[\s\-]?(\d{3})[\s\-]?(\d{3})[\s\-]?(\d{2})[\s\-]?(\d{2})/;
+    const phoneMatch = message.match(phoneRegex);
+
+    if (phoneMatch) {
+        let phone = phoneMatch[0].replace(/\D/g, '');
+        if (phone.startsWith('8')) phone = '7' + phone.slice(1);
+        if (phone.startsWith('7') && phone.length === 11) phone = '+' + phone;
+        if (/^\+79\d{9}$/.test(phone)) {
+            await handlePhoneCheck(phone);
+        } else {
+            addMessage('❌ Неверный формат номера. Используйте формат: +79123456789 или 89123456789');
+        }
+    } else if (message.toLowerCase().includes('тариф')) {
+        await testTool('get_tariffs_gas', { active: true });
+    } else if (message.toLowerCase().includes('интернет')) {
+        addMessage('🤖 Для диагностики интернета нужен номер договора. Укажите его.');
+    } else {
+        addMessage('🤖 Введите номер телефона либо используйте кнопки выше.');
+    }
+
+    sendButton.disabled = false;
+    messageInput.focus();
+}
+
+async function handlePhoneCheck(phone) {
+    try {
+        addLoadingMessage();
+        updateStatus(`🔄 Проверяю номер ${phone}...`, 'connecting');
+        const response = await fetch(`${BACKEND_URL}/execute_tool`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tool: 'fetch_billing_by_phone', params: { phone } })
+        });
+        const result = await response.json();
+        removeLoadingMessage();
+
+        if (result.success && result.data) {
+            const d = result.data;
+            if (d.found === true) {
+                updateStatus('✅ Клиент найден!', 'default');
+                addMessage(`📋 <strong>Клиент:</strong><br><br>
+                            👤 <strong>ФИО:</strong> ${d.fullname || 'Не указано'}<br>
+                            📄 <strong>Договор:</strong> №${d.contract_number || 'Не указан'}<br>
+                            🏠 <strong>Адрес:</strong> ${d.address || 'Не указан'}<br>
+                            📡 <strong>Тариф:</strong> ${d.tariff || 'Не указан'}<br>
+                            💰 <strong>Баланс:</strong> ${d.balance != null ? Math.round(d.balance) + ' ₽' : 'Не указан'}<br>`);
+            } else {
+                updateStatus('❌ Клиент не найден', 'error');
+                addMessage(`❌ <strong>Запись отсутствует.</strong><br><br>
+                            🚀 Запускаю сценарий "Новый клиент". Укажите адрес.`);
+            }
+        } else {
+            updateStatus(`❌ Ошибка проверки`, 'error');
+            addMessage(`❌ <strong>Ошибка при проверке номера:</strong><br>${result.error || 'Неизвестная ошибка'}`);
+        }
+    } catch (error) {
+        removeLoadingMessage();
+        updateStatus(`❌ Ошибка: ${error.message}`, 'error');
+        addMessage(`❌ <strong>Ошибка сети:</strong><br>${error.message}`);
+    }
+}
+
+function sendTestMessage(m) { messageInput.value = m; sendMessage(); }
+function handleKeyPress(e) { if (e.key === 'Enter') sendMessage(); }
+window.onload = () => { messageInput.focus(); setTimeout(checkBackendStatus, 1000); };
+</script>
+</body>
+</html>

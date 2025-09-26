@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "addons": [
+    {
+      "addon_name": "Услуга",
+      "connect_price": null,
+      "abonent_price": null,
+      "note": "Примечание"
+    },
+    {
+      "addon_name": "Tenda F3 WiFi N300 (покупка)",
+      "connect_price": 3190,
+      "abonent_price": 0,
+      "note": "Покупка роутера, установка и настройка включены"
+    },
+    {
+      "addon_name": "Xiaomi Mi Router 4A Gig (покупка)",
+      "connect_price": 4490,
+      "abonent_price": 0,
+      "note": "Покупка роутера, установка и настройка включены"
+    },
+    {
+      "addon_name": "D-Link DIR-842 AC1200 (покупка)",
+      "connect_price": 5990,
+      "abonent_price": 0,
+      "note": "Покупка роутера, установка и настройка включены"
+    },
+    {
+      "addon_name": "Wi-Fi-роутер (аренда)",
+      "connect_price": 500,
+      "abonent_price": 150,
+      "note": "Фиксированные цифры, вместо диапазона"
+    },
+    {
+      "addon_name": "Постоянный IP-адрес",
+      "connect_price": 350,
+      "abonent_price": 230,
+      "note": "По минимальной цене, целые цифры"
+    },
+    {
+      "addon_name": "Видеонаблюдение (1 камера)",
+      "connect_price": 2700,
+      "abonent_price": 1200,
+      "note": "—"
+    },
+    {
+      "addon_name": "Видеонаблюдение (2 камеры)",
+      "connect_price": 3700,
+      "abonent_price": 2200,
+      "note": "Установка + вторая камера"
+    },
+    {
+      "addon_name": "Видеонаблюдение (от 8 камер)",
+      "connect_price": 2700,
+      "abonent_price": 6800,
+      "note": "8-камерная система: установка плюс 7 дополнительных камер по 800 ₽"
+    }
+  ]
+}

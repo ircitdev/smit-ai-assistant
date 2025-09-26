@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMITAI Assistant - Full Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="parlant-chat-react/dist/parlant-chat-react.css">
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .status {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #155724;
+        }
+        .chat-demos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .demo-section {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .embedded-chat {
+            height: 500px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .config-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .form-group {
+            margin: 10px 0;
+        }
+        .form-group label {
+            display: inline-block;
+            width: 150px;
+            font-weight: 500;
+        }
+        .form-group input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 250px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .popup-controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .logo {
+            text-align: center;
+            font-size: 2em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🤖 SMITAI Assistant</div>
+            <p>Интеллектуальный помощник провайдера интернет-услуг</p>
+        </div>
+
+        <div class="status">
+            ✅ React компонент parlant-chat загружен<br>
+            ✅ API сервер работает на порту 8804<br>
+            🔄 Подключение к Parlant серверу...
+        </div>
+
+        <div class="config-section">
+            <h3>⚙️ Настройки подключения</h3>
+            <div class="form-group">
+                <label>Parlant Server:</label>
+                <input type="text" id="server-url" value="http://127.0.0.1:8800" />
+            </div>
+            <div class="form-group">
+                <label>Agent ID:</label>
+                <input type="text" id="agent-id" value="smitai-agent" />
+            </div>
+            <div class="form-group">
+                <label>Customer ID:</label>
+                <input type="text" id="customer-id" value="demo-customer-001" />
+            </div>
+            <div class="form-group">
+                <label>Agent Name:</label>
+                <input type="text" id="agent-name" value="СМИТ AI" />
+            </div>
+            <button onclick="updateChatConfig()">🔄 Обновить настройки</button>
+            <button onclick="testConnection()">🔍 Проверить подключение</button>
+        </div>
+
+        <div class="chat-demos">
+            <div class="demo-section">
+                <h3>💬 Встроенный чат</h3>
+                <div id="embedded-chat" class="embedded-chat">
+                    <!-- React компонент будет загружен здесь -->
+                </div>
+            </div>
+
+            <div class="demo-section">
+                <h3>🎈 Всплывающий чат</h3>
+                <p>Всплывающий чат-бот отображается в правом нижнем углу экрана.</p>
+
+                <div class="popup-controls">
+                    <button onclick="enablePopupChat()">🚀 Включить popup чат</button>
+                    <button onclick="disablePopupChat()">❌ Отключить popup чат</button>
+                </div>
+
+                <div id="popup-chat-container">
+                    <!-- Popup чат будет загружен здесь -->
+                </div>
+
+                <p><small>💡 Popup чат можно настроить для любого сайта, добавив всего несколько строк кода.</small></p>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>📊 Статистика и тестирование</h3>
+            <button onclick="testParlantAPI()">🔍 Тест Parlant API</button>
+            <button onclick="testSMITAITools()">🛠️ Тест SMITAI инструментов</button>
+            <button onclick="simulateCustomerQuery()">💭 Симуляция запроса клиента</button>
+
+            <div id="test-results" style="margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 5px; display: none;">
+                <h4>📋 Результаты тестирования:</h4>
+                <pre id="test-output" style="background: #fff; padding: 10px; border-radius: 3px; overflow-x: auto;"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем React и необходимые зависимости -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Подключаем собранный parlant-chat-react компонент -->
+    <script src="parlant-chat-react/dist/parlant-chat-react.umd.cjs"></script>
+
+    <script>
+        // Конфигурация чата
+        let chatConfig = {
+            server: 'http://127.0.0.1:8800',
+            agentId: 'smitai-agent',
+            customerId: 'demo-customer-001',
+            agentName: 'СМИТ AI',
+            chatDescription: 'Интеллектуальный помощник для клиентов СМИТ',
+            agentOpeningMessage: 'Привет! Я СМИТ AI, ваш персональный помощник. Чем могу помочь?'
+        };
+
+        // Инициализация встроенного чата
+        function initEmbeddedChat() {
+            const embeddedContainer = document.getElementById('embedded-chat');
+
+            // Очистим контейнер
+            embeddedContainer.innerHTML = '';
+
+            try {
+                // Создаем React компонент
+                const chatElement = React.createElement(window.ParlantChatbox || window.Chatbox, {
+                    server: chatConfig.server,
+                    agentId: chatConfig.agentId,
+                    customerId: chatConfig.customerId,
+                    agentName: chatConfig.agentName,
+                    chatDescription: chatConfig.chatDescription,
+                    agentOpeningMessage: chatConfig.agentOpeningMessage,
+                    float: false,
+                    onSessionCreated: (sessionId) => {
+                        console.log('Создана новая сессия:', sessionId);
+                        showTestResults(`Создана новая сессия: ${sessionId}`);
+                    }
+                });
+
+                // Рендерим компонент
+                const root = ReactDOM.createRoot(embeddedContainer);
+                root.render(chatElement);
+
+                console.log('✅ Встроенный чат инициализирован');
+
+            } catch (error) {
+                console.error('❌ Ошибка инициализации чата:', error);
+                embeddedContainer.innerHTML = `
+                    <div style="padding: 20px; text-align: center; color: #dc3545;">
+                        <h4>⚠️ Ошибка загрузки чата</h4>
+                        <p>${error.message}</p>
+                        <p><small>Проверьте подключение к Parlant серверу</small></p>
+                    </div>
+                `;
+            }
+        }
+
+        // Инициализация popup чата
+        let popupChatEnabled = false;
+        function enablePopupChat() {
+            if (popupChatEnabled) return;
+
+            const popupContainer = document.getElementById('popup-chat-container');
+
+            try {
+                const popupElement = React.createElement(window.ParlantChatbox || window.Chatbox, {
+                    server: chatConfig.server,
+                    agentId: chatConfig.agentId,
+                    customerId: chatConfig.customerId + '-popup',
+                    agentName: chatConfig.agentName,
+                    chatDescription: chatConfig.chatDescription,
+                    agentOpeningMessage: chatConfig.agentOpeningMessage,
+                    float: true,
+                    onPopupButtonClick: () => {
+                        console.log('Popup чат открыт/закрыт');
+                    }
+                });
+
+                const root = ReactDOM.createRoot(popupContainer);
+                root.render(popupElement);
+
+                popupChatEnabled = true;
+                console.log('✅ Popup чат включен');
+
+            } catch (error) {
+                console.error('❌ Ошибка инициализации popup чата:', error);
+                showTestResults(`Ошибка popup чата: ${error.message}`);
+            }
+        }
+
+        function disablePopupChat() {
+            const popupContainer = document.getElementById('popup-chat-container');
+            popupContainer.innerHTML = '';
+            popupChatEnabled = false;
+            console.log('❌ Popup чат отключен');
+        }
+
+        // Обновление конфигурации
+        function updateChatConfig() {
+            chatConfig.server = document.getElementById('server-url').value;
+            chatConfig.agentId = document.getElementById('agent-id').value;
+            chatConfig.customerId = document.getElementById('customer-id').value;
+            chatConfig.agentName = document.getElementById('agent-name').value;
+
+            console.log('Обновлена конфигурация:', chatConfig);
+
+            // Перезапускаем чаты
+            initEmbeddedChat();
+            if (popupChatEnabled) {
+                disablePopupChat();
+                setTimeout(enablePopupChat, 500);
+            }
+
+            showTestResults('Конфигурация обновлена успешно');
+        }
+
+        // Тестирование подключения
+        async function testConnection() {
+            showTestResults('Проверка подключения к Parlant серверу...');
+
+            try {
+                const response = await fetch(`${chatConfig.server}/health`, {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    showTestResults(`✅ Parlant сервер доступен\nОтвет: ${JSON.stringify(data, null, 2)}`);
+                } else {
+                    showTestResults(`❌ Parlant сервер недоступен (${response.status})`);
+                }
+            } catch (error) {
+                showTestResults(`❌ Ошибка подключения: ${error.message}\n\n🔧 Возможные решения:\n- Запустите Parlant сервер\n- Проверьте URL сервера\n- Проверьте настройки CORS`);
+            }
+        }
+
+        // Тестирование Parlant API
+        async function testParlantAPI() {
+            showTestResults('Тестирование Parlant API...');
+
+            try {
+                // Тест создания агента
+                const agentResponse = await fetch(`${chatConfig.server}/agents`, {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (agentResponse.ok) {
+                    const agents = await agentResponse.json();
+                    showTestResults(`✅ Parlant API работает\nАгенты: ${JSON.stringify(agents, null, 2)}`);
+                } else {
+                    showTestResults(`❌ Parlant API недоступен (${agentResponse.status})`);
+                }
+            } catch (error) {
+                showTestResults(`❌ Ошибка Parlant API: ${error.message}`);
+            }
+        }
+
+        // Тестирование SMITAI инструментов
+        async function testSMITAITools() {
+            showTestResults('Тестирование SMITAI инструментов...');
+
+            try {
+                const billingResponse = await fetch('http://127.0.0.1:8804/test/billing/+79371944417');
+                const billingData = await billingResponse.json();
+
+                const coverageResponse = await fetch('http://127.0.0.1:8804/test/coverage', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address: 'Москва, Тверская 1' })
+                });
+                const coverageData = await coverageResponse.json();
+
+                showTestResults(`✅ SMITAI инструменты работают\n\nБиллинг:\n${JSON.stringify(billingData, null, 2)}\n\nПокрытие:\n${JSON.stringify(coverageData, null, 2)}`);
+            } catch (error) {
+                showTestResults(`❌ Ошибка SMITAI инструментов: ${error.message}`);
+            }
+        }
+
+        // Симуляция запроса клиента
+        function simulateCustomerQuery() {
+            const queries = [
+                "Привет, хочу узнать свой баланс",
+                "Какие тарифы доступны по моему адресу?",
+                "У меня проблемы с интернетом, помогите",
+                "Хочу сменить тариф на более быстрый",
+                "Как оплатить услуги?"
+            ];
+
+            const randomQuery = queries[Math.floor(Math.random() * queries.length)];
+            showTestResults(`🎭 Симуляция запроса клиента:\n"${randomQuery}"\n\n💡 Для полной симуляции запустите встроенный чат и отправьте это сообщение.`);
+        }
+
+        // Показ результатов тестирования
+        function showTestResults(content) {
+            document.getElementById('test-results').style.display = 'block';
+            document.getElementById('test-output').textContent = content;
+        }
+
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            console.log('🚀 Инициализация SMITAI Chat Interface...');
+
+            // Проверяем доступность компонента
+            if (window.ParlantChatbox || window.Chatbox) {
+                console.log('✅ ParlantChatbox компонент найден');
+                initEmbeddedChat();
+            } else {
+                console.error('❌ ParlantChatbox компонент не найден');
+                document.getElementById('embedded-chat').innerHTML = `
+                    <div style="padding: 20px; text-align: center; color: #dc3545;">
+                        <h4>⚠️ Компонент не загружен</h4>
+                        <p>ParlantChatbox не найден в глобальной области видимости</p>
+                        <p><small>Проверьте подключение parlant-chat-react.umd.cjs</small></p>
+                    </div>
+                `;
+            }
+
+            // Автоматическая проверка подключения
+            setTimeout(testConnection, 1000);
+        };
+    </script>
+</body>
+</html>

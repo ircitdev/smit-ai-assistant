@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "SMIT Google Apps Script API",
+    "_postman_id": "e1e9f8a2-3f4a-49e4-bc4b-9d44e7b2a11b",
+    "description": "Коллекция запросов к Apps Script (addresses, outages, leads, address_request и т.д.)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "{{BASE_URL}}" }
+  ],
+  "item": [
+    {
+      "name": "Ping (GET /exec?action=ping)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{BASE_URL}}?action=ping", "host": ["{{BASE_URL}}"], "query": [{ "key": "action", "value": "ping" }] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test(\"ok === true\", () => pm.response.json().ok === true);"] }
+        }
+      ]
+    },
+    {
+      "name": "Check Address (POST ?path=check_address)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"address\": \"Светлоярский район, Червлёное, ул. Абрикосовая\"\n}" },
+        "url": { "raw": "{{BASE_URL}}?path=check_address", "host": ["{{BASE_URL}}"], "query": [{ "key": "path", "value": "check_address" }] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": [
+            "const js = pm.response.json();",
+            "pm.test('ok === true', ()=> js.ok === true);",
+            "pm.test('has found', ()=> js.hasOwnProperty('found'));"
+          ] }
+        }
+      ]
+    },
+    {
+      "name": "Address Request (POST ?path=address_request)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"address_full\": \"Волгоградская область, Светлоярский район, с. Червлёное, ул. Абрикосовая, д. 12\",\n  \"full_name\": \"Иванов Иван Иванович\",\n  \"phone\": \"+7 (904) 775-89-13\",\n  \"notes\": \"Клиент просит перезвонить после 18:00\"\n}"
+        },
+        "url": { "raw": "{{BASE_URL}}?path=address_request", "host": ["{{BASE_URL}}"], "query": [{ "key": "path", "value": "address_request" }] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": [
+            "const js = pm.response.json();",
+            "pm.test('ok === true', ()=> js.ok === true);",
+            "pm.test('row_index exists', ()=> js.row_index !== undefined);"
+          ] }
+        }
+      ]
+    },
+    {
+      "name": "Outage Check (POST ?path=check_outage)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"zone\": \"село, Червлёное Клубная 1 34\"\n}" },
+        "url": { "raw": "{{BASE_URL}}?path=check_outage", "host": ["{{BASE_URL}}"], "query": [{ "key": "path", "value": "check_outage" }] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": [
+            "const js = pm.response.json();",
+            "pm.test('ok === true', ()=> js.ok === true);",
+            "pm.test('found boolean', ()=> typeof js.found !== 'undefined');"
+          ] }
+        }
+      ]
+    }
+  ]
+}

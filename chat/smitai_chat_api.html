@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMITAI Chat Interface - API Version</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 800px;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            text-align: center;
+            padding: 10px 0;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0;
+            color: #333;
+            font-size: 1.8em;
+        }
+        .status {
+            background: #e8f5e8;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .status.error {
+            background: #ffe8e8;
+            border-color: #f44336;
+            color: #c62828;
+        }
+        .status.connecting {
+            background: #fff3e0;
+            border-color: #ff9800;
+            color: #e65100;
+        }
+        .chat-messages {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            margin-bottom: 15px;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        .user-message {
+            background: #007bff;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+        .assistant-message {
+            background: #f1f1f1;
+            color: #333;
+            border-left: 4px solid #4CAF50;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .send-button {
+            padding: 12px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .send-button:hover {
+            background: #0056b3;
+        }
+        .send-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .test-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .test-button {
+            padding: 8px 12px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .test-button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="header">
+            <h1>🤖 SMITAI - API Interface</h1>
+        </div>
+
+        <div class="status" id="status">
+            🔄 Подключение к SMITAI API...
+        </div>
+
+        <div class="test-buttons">
+            <button class="test-button" onclick="sendTestMessage('Здравствуйте, мой номер +79123456789')">📞 Тест входной сценарий</button>
+            <button class="test-button" onclick="sendTestMessage('Хочу подключить интернет')">🏠 Тест новый клиент</button>
+            <button class="test-button" onclick="sendTestMessage('Не работает интернет')">🔧 Тест техподдержка</button>
+            <button class="test-button" onclick="sendTestMessage('Хочу оформить обещанный платеж')">💰 Тест долги</button>
+            <button class="test-button" onclick="sendTestMessage('Какие у вас тарифы?')">📋 Тест тарифы</button>
+            <button class="test-button" onclick="checkAPI()">🔍 Проверить API</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="assistant-message">
+                🤖 Привет! Я <strong>SMITAI</strong> с подключением к реальному FastAPI backend.<br><br>
+
+                📋 <strong>Подключен к:</strong><br>
+                • FastAPI сервер на порту 8801<br>
+                • Реальные @p.tool функции из tools_common.py<br>
+                • Сценарии из scenario_*.py файлов<br>
+                • Настройки из PROJECT_DOCS.md<br><br>
+
+                🔧 <strong>API Endpoints:</strong><br>
+                • GET /status - статус сервера<br>
+                • POST /chat - отправка сообщений<br><br>
+
+                🚀 <strong>Попробуйте один из тестов выше или напишите свой вопрос!</strong>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" class="chat-input" id="messageInput" placeholder="Введите ваше сообщение..." onkeypress="handleKeyPress(event)">
+            <button class="send-button" onclick="sendMessage()" id="sendButton">Отправить</button>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const statusDiv = document.getElementById('status');
+
+        const API_BASE_URL = 'http://localhost:8801';
+        const CUSTOMER_ID = 'web_user_' + Date.now();
+
+        function updateStatus(message, type = 'default') {
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+        }
+
+        function addMessage(content, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'assistant-message'}`;
+            messageDiv.innerHTML = content;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addLoadingMessage() {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'message assistant-message loading';
+            loadingDiv.id = 'loading';
+            loadingDiv.innerHTML = '🤔 SMITAI обрабатывает запрос через FastAPI...';
+            chatMessages.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeLoadingMessage() {
+            const loading = document.getElementById('loading');
+            if (loading) {
+                loading.remove();
+            }
+        }
+
+        async function checkAPI() {
+            try {
+                updateStatus('🔄 Проверяю подключение к SMITAI API...', 'connecting');
+
+                const response = await fetch(`${API_BASE_URL}/status`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    updateStatus(`✅ API работает! Agent: ${data.agent_name}`, 'default');
+                    addMessage(`🔍 <strong>Статус API:</strong><br>
+                               ✅ FastAPI сервер доступен<br>
+                               🤖 Agent ID: ${data.agent_id}<br>
+                               📊 Сессий: ${data.sessions_count}<br>
+                               📡 Endpoint: ${API_BASE_URL}`);
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                updateStatus(`❌ Ошибка API: ${error.message}`, 'error');
+                addMessage(`❌ <strong>Ошибка подключения к API:</strong><br>
+                           📡 ${error.message}<br>
+                           🔧 Убедитесь что SMITAI API server запущен на порту 8801`);
+            }
+        }
+
+        async function sendMessageToAgent(message) {
+            try {
+                addLoadingMessage();
+                updateStatus('🔄 Отправляю сообщение через FastAPI...', 'connecting');
+
+                const response = await fetch(`${API_BASE_URL}/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        customer_id: CUSTOMER_ID
+                    })
+                });
+
+                removeLoadingMessage();
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const responseData = await response.json();
+                updateStatus('✅ Подключен к SMITAI API', 'default');
+
+                // Показываем ответ агента
+                if (responseData.response) {
+                    addMessage(responseData.response);
+                    addMessage(`<small><em>Session ID: ${responseData.session_id}</em></small>`);
+                } else {
+                    addMessage('🤖 Агент получил сообщение, но ответ пуст.');
+                }
+
+            } catch (error) {
+                removeLoadingMessage();
+                updateStatus(`❌ Ошибка: ${error.message}`, 'error');
+                addMessage(`❌ <strong>Ошибка отправки сообщения:</strong><br>
+                           📡 ${error.message}<br>
+                           💡 Попробуйте проверить API кнопкой "Проверить API"`);
+            }
+        }
+
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, true);
+            messageInput.value = '';
+            sendButton.disabled = true;
+
+            sendMessageToAgent(message).finally(() => {
+                sendButton.disabled = false;
+                messageInput.focus();
+            });
+        }
+
+        function sendTestMessage(message) {
+            messageInput.value = message;
+            sendMessage();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            messageInput.focus();
+            // Автоматически проверяем подключение
+            setTimeout(checkAPI, 1000);
+        };
+    </script>
+</body>
+</html>
