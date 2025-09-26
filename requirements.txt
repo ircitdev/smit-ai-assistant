@@ -1,0 +1,5 @@
+parlant-sdk
+fastapi
+uvicorn
+httpx
+python-dotenv

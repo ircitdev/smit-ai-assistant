@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  smit-ai-assistant:
+    build: .
+    ports:
+      - "8000:8000"
+      - "8819:8819"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PARLANT_BASE_URL=http://localhost:8000
+      - FREESCOUT_WEBHOOK_URL=${FREESCOUT_WEBHOOK_URL}
+      - FREESCOUT_API_KEY=${FREESCOUT_API_KEY}
+      - AMO_SUBDOMAIN=${AMO_SUBDOMAIN}
+      - AMO_ACCESS_TOKEN=${AMO_ACCESS_TOKEN}
+      - GOOGLE_SHEETS_LINK=${GOOGLE_SHEETS_LINK}
+    volumes:
+      - ./logs:/app/logs
+      - ./runtime:/app/runtime
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
