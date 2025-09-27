@@ -90,6 +90,7 @@ pip install parlant-sdk fastapi uvicorn httpx python-dotenv
 
 Critical environment variables in `.env`:
 - `OPENAI_API_KEY` - OpenAI API access
+- `OPENAI_PROXY_URL` - Proxy for OpenAI API connections (format: user:pass@host:port)
 - `PARLANT_BASE_URL` - Parlant server endpoint
 - `FREESCOUT_*` - FreeScout integration
 - `FREESCOUT_WEBHOOK_SECRET` - Secret for webhook signature validation

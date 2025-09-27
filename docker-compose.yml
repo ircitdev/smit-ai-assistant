@@ -8,6 +8,7 @@ services:
       - "8819:8819"
     environment:
       - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_PROXY_URL=${OPENAI_PROXY_URL}
       - PARLANT_BASE_URL=http://localhost:8000
       - FREESCOUT_WEBHOOK_URL=${FREESCOUT_WEBHOOK_URL}
       - FREESCOUT_API_KEY=${FREESCOUT_API_KEY}

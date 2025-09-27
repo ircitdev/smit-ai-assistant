@@ -1,5 +1,24 @@
 # SMIT AI Assistant
 
+🤖 **Интеллектуальный ассистент для интернет-провайдера СМИТ**
+
+Профессиональная система автоматизированной поддержки клиентов с использованием современных AI технологий, интегрированная с биллингом, CRM и системой тикетов.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
+[![Parlant SDK](https://img.shields.io/badge/Parlant-3.0+-green.svg)](https://parlant.io)
+
+## 🏆 Основные достижения
+
+- ✅ **Полностью настроенный AI агент** с поддержкой русского языка
+- ✅ **9 интегрированных инструментов** для работы с клиентами
+- ✅ **Веб-интерфейс** для чата с клиентами
+- ✅ **REST API** для интеграции с внешними системами
+- ✅ **Docker контейнеризация** для простого деплоя
+- ✅ **Webhook система** для обработки событий FreeScout
+
+## 🎯 Возможности
+
 Intelligent customer service assistant for an internet service provider built with Parlant SDK.
 
 ## Features
