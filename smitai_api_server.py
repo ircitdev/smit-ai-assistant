@@ -543,6 +543,27 @@ async def ws_chat(ws: WebSocket):
         return
 
 # ========= СЕССИИ =========
+class SessionCreateRequest(BaseModel):
+    customerId: str = "web_user"
+    agentId: Optional[str] = None
+    title: Optional[str] = None
+    allowGreeting: Optional[bool] = None
+
+@app.post("/sessions")
+async def create_session(request: SessionCreateRequest):
+    """Create a new session for the customer"""
+    session_id, error = await get_or_create_session_id(request.customerId)
+    if error:
+        raise HTTPException(status_code=500, detail=error)
+
+    session_key = f"{request.customerId}|{session_id}"
+    return {
+        "id": session_id,  # Веб-интерфейс ожидает поле 'id'
+        "session_id": session_id,
+        "customer_id": request.customerId,
+        "session_key": session_key
+    }
+
 @app.get("/sessions")
 async def list_sessions():
     return {"sessions": list(sessions_cache.keys()), "count": len(sessions_cache)}
@@ -568,6 +589,35 @@ async def delete_session(session_key: str):
         del sessions_cache[session_key]
         return {"message": f"Session {session_key} deleted"}
     raise HTTPException(status_code=404, detail="Session not found")
+
+# ========= СОБЫТИЯ СЕССИЙ =========
+@app.get("/sessions/{session_id}/events")
+async def get_session_events(session_id: str):
+    """Получить все события сессии"""
+    try:
+        url = f"{PARLANT_BASE_URL}/sessions/{session_id}/events"
+        async with httpx.AsyncClient() as client:
+            response = await client.get(url)
+            if response.status_code == 200:
+                return response.json()
+            else:
+                raise HTTPException(status_code=response.status_code, detail=response.text)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Ошибка получения событий: {str(e)}")
+
+@app.post("/sessions/{session_id}/events")
+async def create_session_event(session_id: str, event_data: dict):
+    """Создать новое событие в сессии"""
+    try:
+        url = f"{PARLANT_BASE_URL}/sessions/{session_id}/events"
+        async with httpx.AsyncClient() as client:
+            response = await client.post(url, json=event_data)
+            if response.status_code in [200, 201]:
+                return response.json()
+            else:
+                raise HTTPException(status_code=response.status_code, detail=response.text)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Ошибка создания события: {str(e)}")
 
 # ========= MAIN =========
 if __name__ == "__main__":

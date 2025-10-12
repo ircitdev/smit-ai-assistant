@@ -53,10 +53,10 @@ async def setup(server: p.Server) -> None:
 
     # 3. Обработка номера телефона с инструментом
     await agent.create_guideline(
-        condition="Клиент ввёл номер телефона",
+        condition="Сообщение клиента содержит номер телефона в формате +7 или 8 или 9",
         action=(
             "Скажи: 'Проверяю ваш номер в системе...' "
-            "Проверь договор по номеру через fetch_billing_by_phone(phone). "
+            "Извлеки номер телефона из сообщения и проверь договор через fetch_billing_by_phone(phone). "
             "Если формат некорректный — вежливо попроси отправить в формате +79XXXXXXXXX."
         ),
         tools=[fetch_billing_by_phone],
